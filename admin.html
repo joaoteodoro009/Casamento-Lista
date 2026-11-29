@@ -103,6 +103,12 @@
     <p class="status" id="status-lista" role="status" aria-live="polite"></p>
   </section>
 
+  <section id="reservas" class="painel" hidden style="margin-top:2rem">
+    <h2>Presentes reservados</h2>
+    <div id="reservas-wrap"></div>
+    <p class="status" id="status-reservas" role="status" aria-live="polite"></p>
+  </section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -126,6 +132,7 @@
   function motivo(err){ return (err && (err.message || err.code)) || "erro desconhecido"; }
   function mostrar(secao){
     ["entrar","lista"].forEach(function(id){ $(id).hidden = id !== secao; });
+    $("reservas").hidden = secao !== "lista";
   }
 
   /* ---------- Entrar por e-mail (link) ---------- */
@@ -172,11 +179,55 @@
   function iniciarPainel(){
     mostrar("lista");
     carregar();
+    carregarReservas();
     if(!canal){
       canal = sb.channel("confirmacoes-admin")
         .on("postgres_changes", { event: "*", schema: "public", table: "confirmacoes" }, function(){ carregar(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "reservas_presentes" }, function(){ carregarReservas(); })
         .subscribe();
     }
+  }
+
+  /* ---------- Presentes reservados ---------- */
+  function carregarReservas(){
+    sb.from("reservas_presentes").select("*").order("created_at", { ascending: false })
+      .then(function(res){
+        if(res.error) throw res.error;
+        desenharReservas(res.data || []);
+        status("status-reservas", "");
+      })
+      .catch(function(err){ status("status-reservas", "Não foi possível carregar. Motivo: " + motivo(err), true); });
+  }
+  function desenharReservas(lista){
+    var wrap = $("reservas-wrap");
+    wrap.textContent = "";
+    if(!lista.length){
+      var v = document.createElement("p"); v.className = "vazio"; v.textContent = "Nenhum presente reservado ainda."; wrap.appendChild(v); return;
+    }
+    var t = document.createElement("table");
+    var th = document.createElement("thead"); var tr0 = document.createElement("tr");
+    ["Presente", "Quem vai dar", "Entrega", "Reservado em", ""].forEach(function(x){ var h = document.createElement("th"); h.textContent = x; tr0.appendChild(h); });
+    th.appendChild(tr0); t.appendChild(th);
+    var tb = document.createElement("tbody");
+    lista.forEach(function(r){
+      var tr = document.createElement("tr");
+      tr.appendChild(celula(r.presente_nome));
+      tr.appendChild(celula(r.nome));
+      tr.appendChild(celula(r.entrega === "cerimonia" ? "No dia da cerimônia" : "Envio antecipado"));
+      tr.appendChild(celula(new Date(r.created_at).toLocaleString("pt-BR")));
+      var td = document.createElement("td");
+      var b = document.createElement("button"); b.type = "button"; b.className = "secundario"; b.textContent = "Cancelar reserva";
+      b.addEventListener("click", function(){
+        if(!confirm("Cancelar a reserva de \"" + r.presente_nome + "\"? O presente volta a ficar disponível no site.")) return;
+        sb.from("reservas_presentes").delete().eq("id", r.id).then(function(res){
+          if(res.error){ status("status-reservas", "Não foi possível cancelar. Motivo: " + motivo(res.error), true); return; }
+          carregarReservas();
+        });
+      });
+      td.appendChild(b); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t);
   }
 
   function carregar(){
@@ -244,7 +295,7 @@
     wrap.appendChild(tabela);
   }
 
-  $("btn-atualizar").addEventListener("click", carregar);
+  $("btn-atualizar").addEventListener("click", function(){ carregar(); carregarReservas(); });
 
   $("btn-copiar").addEventListener("click", function(){
     if(!dadosAtuais.length){ status("status-lista", "Nada para copiar ainda."); return; }

@@ -469,6 +469,34 @@
     font-family:var(--serif-display);font-size:.78rem;letter-spacing:.08em}
   .credito a{color:rgba(246,241,227,.85);text-underline-offset:3px}
   .credito a:hover{color:var(--white)}
+
+  /* lista de presentes com reserva */
+  .presentes-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem;align-items:start}
+  .presentes-cat{background:var(--papel);color:var(--olive-950);padding:1.8rem 1.6rem 1.2rem;box-shadow:0 26px 40px -30px rgba(0,0,0,.6)}
+  .presentes-cat-titulo{margin:0 0 .8rem;font-family:var(--serif-display);font-weight:400;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive-700);text-align:center}
+  .presentes-notas{margin:0 0 1rem;padding:.8rem 1rem;list-style:none;background:rgba(122,138,72,.1);font-size:.88rem;line-height:1.5;color:var(--olive-800)}
+  .presentes-notas li{margin:.15rem 0}
+  .presentes-lista{list-style:none;margin:0;padding:0}
+  .presente{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dotted var(--olive-300)}
+  .presente:last-child{border-bottom:0}
+  .presente-nome{font-size:1rem;line-height:1.35}
+  .presente-btn{flex:none;font-size:.82rem;padding:.5rem .95rem;border-radius:999px;letter-spacing:.02em}
+  .presente-reservado{flex:none;font-family:var(--serif-display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-500)}
+  .presente.is-reservado .presente-nome{color:var(--olive-500);text-decoration:line-through;text-decoration-color:rgba(122,138,72,.5)}
+  .dlg-presente{border:0;padding:0;max-width:min(440px,92vw);width:100%;background:var(--papel);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+  .dlg-presente::backdrop{background:rgba(35,41,18,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .dlg-presente form{padding:2rem 1.8rem 1.5rem}
+  .dlg-rotulo{margin:0;font-family:var(--serif-display);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--olive-500);text-align:center}
+  .dlg-item{margin:.3rem 0 1.4rem;font-family:var(--script);font-size:2.2rem;line-height:1.15;color:var(--olive-700);text-align:center}
+  .dlg-acoes{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1.2rem}
+  .dlg-cancelar{background:none;color:var(--olive-800)}
+  .dlg-cancelar:hover{background:var(--olive-200);color:var(--olive-950)}
+
+  .dlg-endereco{margin:.4rem 0 .6rem;padding:1rem 1.1rem;background:rgba(122,138,72,.1);border-left:2px solid var(--olive-500)}
+  .dlg-endereco-rotulo{margin:0 0 .3rem;font-family:var(--serif-display);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-500)}
+  .dlg-endereco-texto{margin:0 0 .7rem;line-height:1.5;color:var(--olive-950)}
+  .dlg-copiar{font-size:.8rem;padding:.45rem .9rem;border-radius:999px;background:none;color:var(--olive-800)}
+  .dlg-copiar:hover{background:var(--olive-200);color:var(--olive-950)}
 </style>
 </head>
 <body>
@@ -583,7 +611,33 @@
     <span class="script">presentes</span>
   </h2>
   <p class="lede reveal">O maior presente já recebemos: a alegria de construir uma vida juntos. Mas, se desejar fazer parte deste novo capítulo, preparamos uma lista com algumas sugestões para o nosso lar.</p>
-  <div class="grade" id="grade-presentes"></div>
+  <div class="presentes-grade" id="grade-presentes"></div>
+  <dialog class="dlg-presente" id="dlg-presente" aria-labelledby="dlg-presente-titulo">
+    <form id="form-presente" novalidate>
+      <p class="dlg-rotulo" id="dlg-presente-titulo">Quero presentear</p>
+      <p class="dlg-item" id="dlg-presente-nome"></p>
+      <div class="field">
+        <label for="presenteador">Seu nome</label>
+        <input type="text" id="presenteador" autocomplete="name" required maxlength="80">
+      </div>
+      <fieldset>
+        <legend>Forma de entrega</legend>
+        <label class="choice"><input type="radio" name="entrega" value="cerimonia"> Vou levar no dia da cerimônia</label>
+        <label class="choice"><input type="radio" name="entrega" value="envio"> Vou enviar antes</label>
+      </fieldset>
+      <div class="dlg-endereco" id="dlg-endereco" hidden>
+        <p class="dlg-endereco-rotulo">Endereço para entrega</p>
+        <p class="dlg-endereco-texto" id="endereco-texto">Rua José Salomão, 542<br>Vera Cruz de Minas, Pedro Leopoldo – MG<br>CEP 33257-695</p>
+        <button type="button" class="dlg-copiar" id="copiar-endereco">Copiar endereço</button>
+      </div>
+      <p class="ajuda">Ao confirmar, este presente fica reservado e some da lista para os outros convidados.</p>
+      <div class="dlg-acoes">
+        <button type="button" class="dlg-cancelar" id="dlg-cancelar">Voltar</button>
+        <button type="submit" id="btn-reservar">Confirmar presente</button>
+      </div>
+      <p class="status" id="status-presente" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
 </section>
 </div>
 
@@ -647,19 +701,143 @@
 
   /* ---------- Dados ---------- */
   var PRESENTES = [
-    { nome:"Cesto de roupa suja de bambu", texto:"Com tampa e alças de corda, para guardar a roupa com discrição.", img:"img/cesto.jpg", link:"https://www.mercadolivre.com.br/cesto-organizador-de-roupa-bambu-eps-3903-com-tampa-forro-e-alcas-dobravel-epsilon-grande/p/MLB81834421?pdp_filters=item_id%3AMLB5906825460&matt_event_ts=1795959793296&matt_d2id=10ea3cb6-a5ce-42e3-97da-b5188637cfc6&matt_tracing_id=0a37176c-52d7-4d89-8a73-59fd0738dcc3#polycard_client=recommendations_home_affiliate-profile&wid=MLB5906825460&sid=recommendations-landings-me&reco_backend=item_decorator&reco_client=home_affiliate-profile&matt_tool_id=54521903&reco_item_pos=0&source=affiliate-profile&reco_backend_type=function&reco_id=ad70182e-6d60-4799-a60d-d36e90fa5420&tracking_id=72cfed15-f3d0-4d1c-8ecc-7e5538c20a10&c_id=/home/card-featured/element&c_uid=899379d8-17aa-4f6e-9749-f1013a3350b3" },
-    { nome:"Aparelho de jantar em porcelana", texto:"Um conjunto para doze pessoas, com travessas de servir.", link:"" },
-    { nome:"Panelas de ferro fundido",        texto:"Para cozinhar em casa por muitos anos.", link:"" },
-    { nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos.", link:"" },
-    { nome:"Cafeteira e jogo de xícaras",     texto:"Café da manhã com calma, todos os dias.", link:"" },
-    { nome:"Vasos de cerâmica",               texto:"Para as flores do jardim e da casa.", link:"" },
-    { nome:"Jogo de cama de linho",           texto:"Lençóis macios para as primeiras noites em casa.", link:"" }
-  ];
-
-  var LUA_DE_MEL = [
-    { nome:"Serra da Mantiqueira", noites:"4 noites",  texto:"Chalé com lareira, trilhas e vinícolas da região.", link:"" },
-    { nome:"Litoral nordestino",   noites:"6 noites",  texto:"Praia, piscina e passeios de barco pelas praias.", link:"" },
-    { nome:"Portugal",             noites:"10 noites", texto:"Lisboa, Porto e um fim de semana na costa.", link:"" }
+    {
+      "categoria": "Cozinha",
+      "notas": [],
+      "itens": [
+        {
+          "id": "aparelho-de-jantar",
+          "nome": "Aparelho de jantar"
+        },
+        {
+          "id": "jogo-de-panelas",
+          "nome": "Jogo de panelas"
+        },
+        {
+          "id": "panela-de-pressao",
+          "nome": "Panela de pressão"
+        },
+        {
+          "id": "faqueiro",
+          "nome": "Faqueiro"
+        },
+        {
+          "id": "jogo-de-copos",
+          "nome": "Jogo de copos"
+        },
+        {
+          "id": "jogo-de-tacas",
+          "nome": "Jogo de taças"
+        },
+        {
+          "id": "travessas-de-servir",
+          "nome": "Travessas de servir"
+        },
+        {
+          "id": "jogo-de-xicaras",
+          "nome": "Jogo de xícaras"
+        },
+        {
+          "id": "liquidificador",
+          "nome": "Liquidificador"
+        },
+        {
+          "id": "sanduicheira",
+          "nome": "Sanduicheira"
+        },
+        {
+          "id": "batedeira",
+          "nome": "Batedeira"
+        },
+        {
+          "id": "potes-para-mantimentos",
+          "nome": "Potes para mantimentos"
+        },
+        {
+          "id": "escorredor-de-loucas",
+          "nome": "Escorredor de louças"
+        },
+        {
+          "id": "lixeira-de-cozinha",
+          "nome": "Lixeira de cozinha"
+        },
+        {
+          "id": "jogo-de-utensilios-de-cozinha",
+          "nome": "Jogo de utensílios de cozinha"
+        },
+        {
+          "id": "tabua-de-corte",
+          "nome": "Tábua de corte"
+        }
+      ]
+    },
+    {
+      "categoria": "Quarto",
+      "notas": [
+        "Lençol com elástico: 193 × 200 cm, considerando a altura do colchão.",
+        "Lençol de cima: aproximadamente 280 × 270 cm.",
+        "Edredom: aproximadamente 260 × 280 cm.",
+        "Colcha: tamanho King Size, conforme fabricante."
+      ],
+      "itens": [
+        {
+          "id": "jogo-de-cama-king-size",
+          "nome": "Jogo de cama King Size"
+        },
+        {
+          "id": "edredom-king-size",
+          "nome": "Edredom King Size"
+        },
+        {
+          "id": "colcha-king-size",
+          "nome": "Colcha King Size"
+        },
+        {
+          "id": "protetor-de-colchao-king-size",
+          "nome": "Protetor de colchão King Size"
+        }
+      ]
+    },
+    {
+      "categoria": "Banheiro",
+      "notas": [],
+      "itens": [
+        {
+          "id": "jogo-de-toalhas-de-banho-e-rosto",
+          "nome": "Jogo de toalhas de banho e rosto"
+        },
+        {
+          "id": "tapete-de-banheiro",
+          "nome": "Tapete de banheiro"
+        },
+        {
+          "id": "kit-de-acessorios-para-banheiro",
+          "nome": "Kit de acessórios para banheiro"
+        },
+        {
+          "id": "lixeira-de-banheiro",
+          "nome": "Lixeira de banheiro"
+        }
+      ]
+    },
+    {
+      "categoria": "Lavanderia",
+      "notas": [],
+      "itens": [
+        {
+          "id": "ferro-de-passar",
+          "nome": "Ferro de passar"
+        },
+        {
+          "id": "tabua-de-passar",
+          "nome": "Tábua de passar"
+        },
+        {
+          "id": "cesto-de-roupa-suja",
+          "nome": "Cesto de roupa suja"
+        }
+      ]
+    }
   ];
 
   /* ---------- Ajudantes ---------- */
@@ -804,26 +982,106 @@
     atualizar();
   })();
 
-  /* ---------- Presentes e lua de mel (só informações e link) ---------- */
-  function cartaoItem(item, classe){
-    var botao = item.link && item.link.indexOf("https://") === 0
-      ? el("a", { href:item.link, target:"_blank", rel:"noopener noreferrer", "class":"btn-link btn-comprar" }, ["Comprar agora"])
-      : null;
-    return el("article", { "class": classe + " tilt card3d" }, [
-      item.img ? el("img", { src:item.img, alt:item.nome, "class":"gift-img", loading:"lazy" }) : null,
-      item.noites ? el("p", { "class":"nights" }, [item.noites]) : null,
-      el("h3", null, [item.nome]),
-      el("p", null, [item.texto]),
-      botao
+  /* ---------- Lista de presentes com reserva ---------- */
+  var reservados = {};
+  var presenteAtual = null;
+
+  function linhaPresente(item){
+    var r = !!reservados[item.id];
+    var botao = r
+      ? el("span", { "class":"presente-reservado" }, ["Reservado"])
+      : el("button", { type:"button", "class":"presente-btn", "data-id":item.id }, ["Quero presentear"]);
+    return el("li", { "class":"presente" + (r ? " is-reservado" : "") }, [
+      el("span", { "class":"presente-nome" }, [item.nome]), botao
     ]);
   }
 
   function renderListas(){
-    var presentes = document.getElementById("grade-presentes");
-    presentes.textContent = "";
-    PRESENTES.forEach(function(p){ presentes.appendChild(cartaoItem(p, "gift")); });
+    var alvo = document.getElementById("grade-presentes");
+    alvo.textContent = "";
+    PRESENTES.forEach(function(cat){
+      var lista = el("ul", { "class":"presentes-lista" }, cat.itens.map(linhaPresente));
+      var notas = cat.notas.length ? el("ul", { "class":"presentes-notas" }, cat.notas.map(function(n){ return el("li", null, [n]); })) : null;
+      alvo.appendChild(el("div", { "class":"presentes-cat reveal visivel" }, [
+        el("h3", { "class":"presentes-cat-titulo" }, [cat.categoria]), notas, lista
+      ]));
+    });
   }
+
+  function acharItem(id){
+    for(var i = 0; i < PRESENTES.length; i++){
+      for(var j = 0; j < PRESENTES[i].itens.length; j++){ if(PRESENTES[i].itens[j].id === id) return PRESENTES[i].itens[j]; }
+    }
+    return null;
+  }
+
+  function carregarReservas(){
+    if(!sb) return Promise.resolve();
+    return sb.rpc("presentes_reservados").then(function(res){
+      if(res.error) throw res.error;
+      reservados = {};
+      (res.data || []).forEach(function(linha){
+        var id = typeof linha === "string" ? linha : (linha.presentes_reservados || linha.presente_id);
+        reservados[id] = true;
+      });
+      renderListas();
+    }).catch(function(err){ console.error("reservas:", err); });
+  }
+
   renderListas();
+  carregarReservas();
+
+  var dlg = document.getElementById("dlg-presente");
+  document.getElementById("grade-presentes").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".presente-btn") : null;
+    if(!b) return;
+    presenteAtual = acharItem(b.getAttribute("data-id"));
+    if(!presenteAtual) return;
+    document.getElementById("dlg-presente-nome").textContent = presenteAtual.nome;
+    document.getElementById("form-presente").reset();
+    document.getElementById("dlg-endereco").hidden = true;
+    setStatus("status-presente", "");
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    document.getElementById("presenteador").focus();
+  });
+  document.querySelectorAll("input[name=entrega]").forEach(function(r){
+    r.addEventListener("change", function(){ document.getElementById("dlg-endereco").hidden = !(r.value === "envio" && r.checked); });
+  });
+  document.getElementById("copiar-endereco").addEventListener("click", function(){
+    var txt = "Rua José Salomão, 542, Vera Cruz de Minas, Pedro Leopoldo - MG, CEP 33257-695";
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+      .then(function(){ setStatus("status-presente", "Endereço copiado."); })
+      .catch(function(){ setStatus("status-presente", "Copie o endereço: " + txt); });
+  });
+  document.getElementById("dlg-cancelar").addEventListener("click", function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+
+  document.getElementById("form-presente").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = document.getElementById("presenteador").value.trim();
+    var entrega = (document.querySelector("input[name=entrega]:checked") || {}).value;
+    if(nome.length < 2){ setStatus("status-presente", "Escreva o seu nome.", true); return; }
+    if(!entrega){ setStatus("status-presente", "Escolha a forma de entrega.", true); return; }
+    if(!sb){ setStatus("status-presente", "Não foi possível conectar agora. Tente de novo em instantes.", true); return; }
+    var btn = document.getElementById("btn-reservar");
+    btn.disabled = true;
+    sb.from("reservas_presentes").insert({ presente_id: presenteAtual.id, presente_nome: presenteAtual.nome, nome: nome, entrega: entrega })
+      .then(function(res){
+        if(res.error){
+          if(res.error.code === "23505"){
+            setStatus("status-presente", "Esse presente acabou de ser reservado por outra pessoa. Escolha outro, por favor.", true);
+            carregarReservas();
+            return;
+          }
+          throw res.error;
+        }
+        reservados[presenteAtual.id] = true;
+        renderListas();
+        setStatus("status-presente", "Presente reservado. Muito obrigado pelo carinho!");
+        setTimeout(function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); }, 1800);
+      })
+      .catch(function(err){ setStatus("status-presente", "Não foi possível reservar. Motivo: " + motivoErro(err), true); })
+      .then(function(){ btn.disabled = false; });
+  });
 
   /* ---------- Copiar chave Pix ---------- */
   (function(){
