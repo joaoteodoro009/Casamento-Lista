@@ -535,26 +535,32 @@
   })();
 
   if(podeTilt){
-    document.addEventListener("pointermove", function(e){
-      var card = e.target.closest ? e.target.closest(".tilt") : null;
-      if(!card) return;
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = "perspective(900px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
+    document.querySelectorAll(".tilt").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
     });
-    document.addEventListener("pointerout", function(e){
-      var card = e.target.closest ? e.target.closest(".tilt") : null;
-      if(card && !card.contains(e.relatedTarget)) card.style.transform = "";
-    });
-    var pars = document.querySelectorAll("[data-par]");
-    window.addEventListener("scroll", function(){
+
+    /* Parallax com um único agendamento por quadro, em vez de um cálculo a cada evento de rolagem */
+    var pars = Array.prototype.slice.call(document.querySelectorAll("[data-par]"));
+    var pendente = false;
+    function atualizarParallax(){
+      pendente = false;
       pars.forEach(function(img){
         var r = img.parentElement.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > window.innerHeight) return;
         var off = (r.top + r.height / 2 - window.innerHeight / 2) * -0.12;
         img.style.transform = "translate3d(0," + off.toFixed(1) + "px,0) scale(1.12)";
       });
+    }
+    window.addEventListener("scroll", function(){
+      if(!pendente){ pendente = true; requestAnimationFrame(atualizarParallax); }
     }, { passive:true });
+    atualizarParallax();
   }
 
   /* ---------- Presentes e lua de mel (só informações e link) ---------- */
@@ -580,6 +586,14 @@
     LUA_DE_MEL.forEach(function(p){ lua.appendChild(cartaoItem(p, "pack")); });
   }
   renderListas();
+
+  /* ---------- Formulário: número de pessoas só quando a pessoa vai ---------- */
+  var selectPessoas = document.getElementById("pessoas");
+  document.querySelectorAll("input[name=vai]").forEach(function(radio){
+    radio.addEventListener("change", function(){
+      selectPessoas.disabled = radio.value === "nao" && radio.checked;
+    });
+  });
 
   /* ---------- Envio da confirmação (Supabase) ---------- */
   document.getElementById("form-presenca").addEventListener("submit", function(e){
