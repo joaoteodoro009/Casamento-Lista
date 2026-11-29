@@ -66,7 +66,13 @@
   .btn-abrir:hover{background:var(--white);transform:translateY(-2px)}
 
   /* ---------- Navegação ---------- */
-  .top{position:sticky;top:0;z-index:10;background:rgba(246,241,227,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--olive-200)}
+  .top{position:fixed;top:0;left:0;right:0;z-index:10;background:transparent;border-bottom:1px solid transparent;
+    transition:background .4s ease, border-color .4s ease}
+  .top a{transition:color .4s ease, border-color .25s ease}
+  .top.sobre-foto nav a{color:var(--white)}
+  .top.sobre-foto nav a:hover{border-bottom-color:var(--white)}
+  .top.solido{background:rgba(246,241,227,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom-color:var(--olive-200)}
+  html{scroll-padding-top:4rem}
   .top nav{
     max-width:980px;margin:0 auto;padding:.9rem 1.25rem;display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap;
     font-family:var(--serif-display);font-size:1rem;
@@ -171,6 +177,7 @@
   .status{min-height:1.5rem;margin:1rem 0 0;color:var(--olive-800)}
   .status.error{color:#7a2b1d}
 
+
   /* ---------- Presentes e lua de mel ---------- */
   .grade{display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));perspective:1200px}
   .gift{
@@ -220,6 +227,100 @@
     .local-grid{grid-template-columns:1fr;gap:2rem}
     .painel{padding:1.5rem 1.2rem}
     .hero{padding-top:2.5rem}
+  }
+
+
+  /* ---------- Abertura cinematográfica (inspirada no Figma) ---------- */
+  .cine{position:relative;height:260vh}
+  .cine-palco{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px;color:var(--white)}
+  .cine-fundo{position:absolute;inset:0}
+  .cine-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity;transform:scale(1.08)}
+  .cine-bg-2{opacity:0}
+  .cine-veu{position:absolute;inset:0;background:
+    linear-gradient(90deg, rgba(35,41,18,.72) 0%, rgba(35,41,18,.35) 45%, rgba(35,41,18,.15) 100%),
+    linear-gradient(0deg, rgba(35,41,18,.55) 0%, rgba(35,41,18,0) 40%)}
+
+  .cena-1,.cena-2{position:absolute;inset:0;will-change:transform,opacity}
+  .cena-1{display:flex;align-items:center;padding:6rem clamp(1.25rem,5vw,4.5rem) 6rem}
+  .cena-1-texto{max-width:38rem}
+  .cine-data{font-family:var(--serif-display);letter-spacing:.08em;font-size:1rem;opacity:.9;margin:0 0 1rem}
+  .cine-titulo{margin:0;font-family:var(--serif-display);font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 50;
+    font-size:clamp(3.2rem,9.5vw,7.4rem);line-height:.92;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .cine-titulo span{display:block}
+  .cine-titulo span:last-child{font-style:italic;font-weight:400;color:var(--olive-200)}
+  .cine-sub{max-width:30rem;font-size:1.1rem;margin:1.5rem 0 2rem;opacity:.95}
+  .cine-botoes{display:flex;gap:.9rem;flex-wrap:wrap}
+  .pilula{display:inline-flex;align-items:center;gap:.8rem;border-radius:999px;padding:.95rem 1.7rem;
+    font-family:var(--serif-display);font-size:1rem;letter-spacing:.04em;text-decoration:none;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1), background .25s ease, color .25s ease}
+  .pilula:hover{transform:translateY(-3px)}
+  .pilula-cheia{background:var(--cream);color:var(--olive-950)}
+  .pilula-cheia:hover{background:var(--white)}
+  .pilula-vazada{color:var(--white);border:1px solid rgba(255,255,255,.55);padding-right:.5rem}
+  .pilula-vazada:hover{background:rgba(255,255,255,.12)}
+  .pilula-icone{display:inline-flex;width:2.3rem;height:2.3rem;border-radius:50%;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.18);font-size:1.05rem}
+
+  .vidro{background:rgba(246,241,227,.16);border:1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);color:var(--white)}
+  .vidro-contagem{position:absolute;right:clamp(1rem,4vw,3.5rem);bottom:14vh;width:min(320px,40vw);padding:1.3rem 1.4rem 0;overflow:hidden}
+  .vidro-rotulo{margin:0;font-family:var(--serif-display);font-size:.95rem;letter-spacing:.08em;opacity:.9}
+  .vidro-numero{margin:.1rem 0 1rem;font-family:var(--serif-display);font-weight:300;font-size:clamp(2.2rem,4vw,3.1rem);line-height:1}
+  .vidro-contagem img{width:calc(100% + 2.8rem);margin:0 -1.4rem;height:120px;object-fit:cover;opacity:.92}
+
+  .cena-2{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 1.25rem 15vh;opacity:0}
+  .cine-titulo-2{margin:0;font-family:var(--serif-display);font-weight:600;font-variation-settings:"opsz" 144;
+    font-size:clamp(3rem,8.5vw,6.6rem);line-height:.95;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .cine-sub-2{max-width:34rem;font-size:1.15rem;margin:1.2rem 0 0}
+
+  .flutuantes{position:absolute;inset:0;pointer-events:none}
+  .flut{position:absolute;width:clamp(150px,17vw,220px);aspect-ratio:1.15/1;overflow:hidden;text-decoration:none;
+    opacity:0;pointer-events:none;will-change:transform,opacity;transform-style:preserve-3d}
+  .flut span{position:relative;z-index:1;display:block;padding:1rem 1.1rem 0;font-family:var(--serif-display);font-size:.95rem;letter-spacing:.06em;line-height:1.2}
+  .flut i{position:absolute;z-index:1;top:.8rem;right:.8rem;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.25);font-style:normal}
+  .flut img{position:absolute;left:0;right:0;bottom:0;height:58%;width:100%;object-fit:cover;border-radius:0 0 28px 28px}
+  .flut-1{left:2.5%;top:16%}
+  .flut-2{left:11%;top:48%}
+  .flut-3{right:2.5%;top:14%}
+  .flut-4{right:9%;top:46%}
+
+  .selo-rolar{position:absolute;left:50%;bottom:2.2rem;width:112px;height:112px;margin-left:-56px;color:var(--white);text-decoration:none;
+    display:flex;align-items:center;justify-content:center}
+  .selo-rolar svg{position:absolute;inset:0;width:100%;height:100%;animation:girar 16s linear infinite;
+    fill:currentColor;font-family:var(--serif-display);font-size:10.5px;letter-spacing:.32em}
+  .selo-rolar::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+  .selo-rolar span{font-size:1.2rem;animation:pulo 2s ease-in-out infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  @keyframes pulo{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+
+  .cenas-num{position:absolute;right:clamp(1rem,2.5vw,2rem);top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;
+    display:flex;flex-direction:column;gap:.9rem;font-family:var(--serif-display);font-size:.85rem;letter-spacing:.1em}
+  .cenas-num li{opacity:.4;transition:opacity .4s ease, transform .4s ease;padding-right:1.6rem;position:relative}
+  .cenas-num li::after{content:"";position:absolute;right:0;top:50%;width:0;height:1px;background:currentColor;transition:width .4s ease}
+  .cenas-num li.ativo{opacity:1}
+  .cenas-num li.ativo::after{width:1.1rem}
+  @media (max-width:760px){.cenas-num{display:none}}
+  /* entrada da cena 1 */
+  .js .cena-1-texto > *{opacity:0;transform:translateY(40px) rotateX(-35deg);transform-origin:50% 100%;
+    animation:sobe 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+  .js .cena-1-texto > *:nth-child(2){animation-delay:.15s}
+  .js .cena-1-texto > *:nth-child(3){animation-delay:.3s}
+  .js .cena-1-texto > *:nth-child(4){animation-delay:.45s}
+  .js .vidro-contagem{opacity:0;animation:vem-lado 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
+  @keyframes sobe{to{opacity:1;transform:none}}
+  @keyframes vem-lado{from{opacity:0;transform:translateX(80px) rotateY(-35deg)}to{opacity:1;transform:none}}
+
+  @media (max-width:760px){
+    .cena-1{align-items:flex-start;padding-top:5.5rem}
+    .vidro-contagem{left:1.25rem;right:auto;bottom:9.5rem;width:min(260px,70vw)}
+    .vidro-contagem img{height:84px}
+    .flut{width:132px}
+    .flut-1{left:3%;top:9%} .flut-2{display:none} .flut-3{right:3%;top:9%} .flut-4{display:none}
+    .flut span{font-size:.82rem;padding:.75rem .8rem 0}
+    .selo-rolar{width:92px;height:92px;margin-left:-46px;bottom:1.2rem}
+    .cena-2{padding-bottom:22vh}
   }
 
   /* ---------- Animações 3D extras ---------- */
@@ -273,6 +374,10 @@
     .folhas,.moldura-arco::after{display:none}
     .js .reveal,.js .card3d,.js .secao-titulo .script,.js .programa .painel li{opacity:1;transform:none}
     .petalas{display:none}
+    .cine{height:auto}
+    .cine-palco{position:relative}
+    .js .cena-1-texto > *,.js .vidro-contagem{opacity:1;transform:none}
+    .selo-rolar svg,.selo-rolar span{animation:none}
     *{transition:none !important;animation:none !important}
   }
 </style>
@@ -289,7 +394,7 @@
   </div>
 </div>
 
-<header class="top">
+<header class="top sobre-foto" id="topo">
   <nav aria-label="Seções do site">
     <a href="#inicio">Início</a>
     <a href="#frase">Frase</a>
@@ -303,27 +408,50 @@
 
 <main>
 
-<div class="hero" id="inicio">
-  <div class="folhas" aria-hidden="true">
-    <span style="--x:6%;--t:16s;--d:0s"></span>
-    <span style="--x:18%;--t:20s;--d:4s"></span>
-    <span style="--x:32%;--t:14s;--d:1s"></span>
-    <span style="--x:55%;--t:18s;--d:6s"></span>
-    <span style="--x:70%;--t:15s;--d:2s"></span>
-    <span style="--x:86%;--t:19s;--d:5s"></span>
-    <span style="--x:94%;--t:22s;--d:8s"></span>
-  </div>
-
-  <p class="monograma reveal" aria-hidden="true"><span>M</span><span>R</span></p>
-  <h1 class="names reveal">Marcos Wesley <em>&amp;</em> Raquel Viana</h1>
-  <p class="when reveal">17 de janeiro de 2027</p>
-  <p class="where reveal">Rancho Festas e Eventos · Pedro Leopoldo, MG</p>
-  <p class="countdown reveal" id="countdown"></p>
-
-  <div class="arco-wrap reveal">
-    <div class="moldura-arco tilt">
-      <img src="img/lago.jpg" alt="Pintura de um lago ao entardecer, com dois cisnes brancos nadando entre árvores douradas">
+<div class="cine" id="inicio">
+  <div class="cine-palco">
+    <div class="cine-fundo">
+      <img class="cine-bg cine-bg-1" src="img/lago.jpg" alt="">
+      <img class="cine-bg cine-bg-2" src="img/local.jpg" alt="">
+      <div class="cine-veu"></div>
     </div>
+
+    <div class="cena-1">
+      <div class="cena-1-texto">
+        <p class="cine-data">17 de janeiro de 2027 · Pedro Leopoldo</p>
+        <h1 class="cine-titulo"><span>Marcos</span><span>&amp; Raquel</span></h1>
+        <p class="cine-sub">Com nossas famílias, convidamos você para celebrar o nosso casamento no Rancho Festas e Eventos.</p>
+        <div class="cine-botoes">
+          <a class="pilula pilula-cheia" href="#presenca">Confirmar presença</a>
+          <a class="pilula pilula-vazada" href="#local">Ver o local <span class="pilula-icone" aria-hidden="true">&#x2197;</span></a>
+        </div>
+      </div>
+      <aside class="vidro vidro-contagem" aria-label="Contagem regressiva">
+        <p class="vidro-rotulo">Faltam</p>
+        <p class="vidro-numero" id="countdown"></p>
+        <img src="img/frase.jpg" alt="">
+      </aside>
+    </div>
+
+    <div class="cena-2" aria-hidden="true">
+      <h2 class="cine-titulo-2">Para sempre<br>juntos</h2>
+      <p class="cine-sub-2">Um dia em meio às flores, à música e às pessoas que amamos.</p>
+    </div>
+
+    <nav class="flutuantes" aria-label="Atalhos">
+      <a class="vidro flut flut-1" href="#frase" style="--lado:-1"><span>Nossa<br>frase</span><i aria-hidden="true">&#x2192;</i><img src="img/frase.jpg" alt=""></a>
+      <a class="vidro flut flut-2" href="#programacao" style="--lado:-1"><span>Programa<br>do dia</span><i aria-hidden="true">&#x2192;</i><img src="img/capa.jpg" alt=""></a>
+      <a class="vidro flut flut-3" href="#local" style="--lado:1"><span>O<br>rancho</span><i aria-hidden="true">&#x2192;</i><img src="img/fundo.jpg" alt=""></a>
+      <a class="vidro flut flut-4" href="#lua-de-mel" style="--lado:1"><span>Lua de<br>mel</span><i aria-hidden="true">&#x2192;</i><img src="img/lago.jpg" alt=""></a>
+    </nav>
+
+    <ol class="cenas-num" aria-hidden="true"><li class="ativo">01</li><li>02</li></ol>
+
+    <a class="selo-rolar" href="#frase" aria-label="Rolar para baixo">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <text><textPath href="#circ">role para baixo · role para baixo · </textPath></text></svg>
+      <span aria-hidden="true">&#x2193;</span>
+    </a>
   </div>
 </div>
 
@@ -443,6 +571,7 @@
   <p>17 · 01 · 2027</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -530,7 +659,7 @@
     var out = document.getElementById("countdown");
     function atualizar(){
       var dias = Math.ceil((alvo - new Date()) / 86400000);
-      out.textContent = dias > 0 ? "Faltam " + dias + " dias" : "O grande dia chegou";
+      out.textContent = dias > 0 ? dias + " dias" : "É hoje!";
     }
     atualizar();
     setInterval(atualizar, 60000);
@@ -585,6 +714,89 @@
       if(!pendente){ pendente = true; requestAnimationFrame(atualizarParallax); }
     }, { passive:true });
     atualizarParallax();
+  }
+
+  /* ---------- Abertura cinematográfica guiada pela rolagem ---------- */
+  (function(){
+    var cine = document.getElementById("inicio");
+    if(!cine) return;
+    var bg1 = cine.querySelector(".cine-bg-1"), bg2 = cine.querySelector(".cine-bg-2");
+    var c1 = cine.querySelector(".cena-1"), c2 = cine.querySelector(".cena-2");
+    var fl = cine.querySelectorAll(".flut");
+    var selo = cine.querySelector(".selo-rolar");
+    var nums = cine.querySelectorAll(".cenas-num li");
+    function lim(v){ return Math.max(0, Math.min(1, v)); }
+    function faixa(p, a, b){ return lim((p - a) / (b - a)); }
+    function suave(t){ return t * t * (3 - 2 * t); }
+    if(!podeAnimar){
+      c2.style.opacity = 1; c2.style.position = "relative";
+      return;
+    }
+    var pendente = false;
+    function quadro(){
+      pendente = false;
+      var r = cine.getBoundingClientRect();
+      var total = cine.offsetHeight - window.innerHeight;
+      var p = lim(-r.top / total);
+      if(r.bottom < 0) return;
+
+      /* câmera: aproxima e desliza */
+      var t1 = suave(faixa(p, 0, .55));
+      bg1.style.transform = "scale(" + (1.08 + p * .35).toFixed(3) + ") translate3d(0," + (p * -4).toFixed(2) + "%,0)";
+      bg1.style.opacity = (1 - t1).toFixed(3);
+      bg2.style.opacity = t1.toFixed(3);
+      bg2.style.transform = "scale(" + (1.3 - t1 * .2).toFixed(3) + ")";
+
+      /* cena 1 sai subindo e girando */
+      var s1 = suave(faixa(p, .05, .4));
+      c1.style.opacity = (1 - s1).toFixed(3);
+      c1.style.transform = "translate3d(0," + (-s1 * 90).toFixed(1) + "px," + (-s1 * 160).toFixed(1) + "px) rotateX(" + (s1 * 18).toFixed(2) + "deg)";
+      c1.style.pointerEvents = s1 > .5 ? "none" : "";
+
+      /* cena 2 chega */
+      var s2 = suave(faixa(p, .38, .7));
+      c2.style.opacity = s2.toFixed(3);
+      c2.style.transform = "translate3d(0," + ((1 - s2) * 70).toFixed(1) + "px,0) scale(" + (.9 + s2 * .1).toFixed(3) + ")";
+
+      /* cartões de vidro voam dos lados em 3D */
+      fl.forEach(function(card, i){
+        var lado = parseFloat(card.style.getPropertyValue("--lado")) || 1;
+        var t = suave(faixa(p, .42 + i * .06, .72 + i * .06));
+        var flutua = Math.sin((p * 6) + i) * 10;
+        card.style.opacity = t.toFixed(3);
+        card.style.pointerEvents = t > .8 ? "auto" : "none";
+        card.style.transform = "translate3d(" + ((1 - t) * lado * 260).toFixed(1) + "px," + flutua.toFixed(1) + "px," + ((1 - t) * -300).toFixed(1) + "px) rotateY(" + ((1 - t) * lado * -55).toFixed(2) + "deg)";
+      });
+
+      selo.style.opacity = (1 - faixa(p, .75, .95)).toFixed(3);
+      var n = p < .45 ? 0 : 1;
+      nums.forEach(function(li, i){ li.classList.toggle("ativo", i === n); });
+    }
+    window.addEventListener("scroll", function(){ if(!pendente){ pendente = true; requestAnimationFrame(quadro); } }, { passive:true });
+    window.addEventListener("resize", quadro);
+    quadro();
+  })();
+
+
+
+  /* ---------- Menu: transparente sobre a abertura, sólido no resto ---------- */
+  (function(){
+    var topo = document.getElementById("topo"), cine = document.getElementById("inicio");
+    function atualizar(){
+      var fim = cine.getBoundingClientRect().bottom;
+      var sobre = fim > 80;
+      topo.classList.toggle("sobre-foto", sobre);
+      topo.classList.toggle("solido", !sobre);
+    }
+    window.addEventListener("scroll", atualizar, { passive:true });
+    atualizar();
+  })();
+
+  /* ---------- Rolagem suave (Lenis), se carregar ---------- */
+  if(podeAnimar && window.Lenis){
+    var lenis = new window.Lenis({ lerp:0.085, wheelMultiplier:0.9, smoothWheel:true, anchors:{ offset:-64 } });
+    (function loop(agora){ lenis.raf(agora); requestAnimationFrame(loop); })(performance.now());
+    document.documentElement.style.scrollBehavior = "auto";
   }
 
   /* ---------- Presentes e lua de mel (só informações e link) ---------- */
