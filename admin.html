@@ -23,7 +23,7 @@
   h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 .75rem;color:var(--olive-950)}
   p{margin:.4rem 0}
   label{display:block;font-weight:700;font-size:.95rem;margin:0 0 .35rem}
-  input[type=email],input[type=text],input[type=password]{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid var(--olive-500);background:var(--cream);border-radius:0}
+  input[type=email],input[type=text]{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid var(--olive-500);background:var(--cream);border-radius:0}
   .campo{margin-bottom:1rem}
   button{font-family:"Fraunces",Georgia,serif;font-size:1rem;background:var(--olive-700);color:var(--white);border:1px solid var(--olive-700);padding:.65rem 1.2rem;cursor:pointer;border-radius:0}
   button:hover{background:var(--olive-800)}
@@ -64,17 +64,21 @@
 
   <section id="entrar" class="painel" hidden>
     <h2>Entrar</h2>
-    <p>Acesso apenas para os noivos. Informe o e-mail e a senha de administrador.</p>
-    <form id="form-login" novalidate>
+    <p>Informe o e-mail de administrador. Enviaremos um link de acesso para o seu e-mail.</p>
+    <form id="form-email" novalidate>
       <div class="campo">
         <label for="email">E-mail</label>
-        <input type="email" id="email" autocomplete="username" required>
+        <input type="email" id="email" autocomplete="email" required>
       </div>
+      <button type="submit" id="btn-enviar">Enviar link de acesso</button>
+    </form>
+
+    <form id="form-codigo" novalidate hidden style="margin-top:1.5rem">
       <div class="campo">
-        <label for="senha">Senha</label>
-        <input type="password" id="senha" autocomplete="current-password" required>
+        <label for="codigo">Código recebido por e-mail</label>
+        <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
       </div>
-      <button type="submit" id="btn-entrar">Entrar</button>
+      <button type="submit">Confirmar código</button>
     </form>
     <p class="status" id="status-entrar" role="status" aria-live="polite"></p>
   </section>
@@ -124,23 +128,36 @@
     ["entrar","lista"].forEach(function(id){ $(id).hidden = id !== secao; });
   }
 
-  /* ---------- Entrar com e-mail e senha ---------- */
-  $("form-login").addEventListener("submit", function(e){
+  /* ---------- Entrar por e-mail (link) ---------- */
+  var emailAtual = "";
+  var urlRetorno = location.origin + location.pathname;
+
+  $("form-email").addEventListener("submit", function(e){
     e.preventDefault();
     var email = $("email").value.trim();
-    var senha = $("senha").value;
-    if(!email || !senha){ status("status-entrar", "Informe e-mail e senha.", true); return; }
-    var btn = $("btn-entrar");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ status("status-entrar", "Informe um e-mail válido.", true); return; }
+    emailAtual = email;
+    var btn = $("btn-enviar");
     btn.disabled = true;
-    sb.auth.signInWithPassword({ email: email, password: senha })
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: urlRetorno, shouldCreateUser: true } })
       .then(function(res){
         if(res.error) throw res.error;
-        $("senha").value = "";
-        status("status-entrar", "");
+        status("status-entrar", "Enviamos um link para " + email + ". Abra o e-mail e clique no link para entrar.");
+      })
+      .catch(function(err){ status("status-entrar", "Não foi possível enviar. Motivo: " + motivo(err), true); })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  $("form-codigo").addEventListener("submit", function(e){
+    e.preventDefault();
+    var token = $("codigo").value.trim();
+    if(!token){ status("status-entrar", "Digite o código recebido.", true); return; }
+    sb.auth.verifyOtp({ email: emailAtual, token: token, type: "email" })
+      .then(function(res){
+        if(res.error) throw res.error;
         iniciarPainel();
       })
-      .catch(function(err){ status("status-entrar", "Não foi possível entrar. Confira e-mail e senha. (" + motivo(err) + ")", true); })
-      .then(function(){ btn.disabled = false; });
+      .catch(function(err){ status("status-entrar", "Código inválido ou expirado. Motivo: " + motivo(err), true); });
   });
 
   $("btn-sair").addEventListener("click", function(){
