@@ -450,7 +450,7 @@
   </div>
   <div class="petalas" aria-hidden="true"><i style="--x:8%;--t:11s;--d:0s;--w:16px"></i><i style="--x:22%;--t:14s;--d:3s;--w:20px"></i><i style="--x:37%;--t:12s;--d:6s;--w:14px"></i><i style="--x:51%;--t:16s;--d:1s;--w:22px"></i><i style="--x:64%;--t:13s;--d:4s;--w:17px"></i><i style="--x:78%;--t:15s;--d:2s;--w:19px"></i><i style="--x:90%;--t:12s;--d:7s;--w:15px"></i><i style="--x:30%;--t:17s;--d:9s;--w:21px"></i><i style="--x:70%;--t:18s;--d:10s;--w:14px"></i></div>
   <div class="convite-acao">
-    <button type="button" class="btn-abrir" id="btn-abrir">Abrir o convite</button>
+    <button type="button" class="btn-abrir" id="btn-abrir">Abrir</button>
   </div>
 </div>
 
@@ -472,7 +472,6 @@
   <img class="abertura-foto" src="img/abertura.jpg" alt="Pintura de um lago ao entardecer com dois cisnes. Sobre ela, o texto: The Wedding, Marcos Wesley e Raquel, 17 de janeiro de 2027">
   <h1 class="sr-only">Casamento de Marcos Wesley e Raquel Viana, 17 de janeiro de 2027</h1>
   <div class="abertura-veu"></div>
-  <p class="abertura-contagem" id="countdown"></p>
   <a class="abertura-rolar" href="#boas-vindas" aria-label="Ver o convite">&#x2193;</a>
 </div>
 
@@ -709,6 +708,7 @@
   (function(){
     var alvo = new Date(2027, 0, 17, 16, 0, 0);
     var out = document.getElementById("countdown");
+    if(!out) return;
     function atualizar(){
       var dias = Math.ceil((alvo - new Date()) / 86400000);
       out.textContent = dias > 0 ? "Faltam " + dias + " dias" : "É hoje!";
