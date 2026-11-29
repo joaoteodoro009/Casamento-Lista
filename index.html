@@ -563,7 +563,7 @@
   var PRESENTES = [
     { id:"p-jantar", nome:"Aparelho de jantar em porcelana", texto:"Um conjunto para doze pessoas, com travessas de servir." },
     { id:"p-panela", nome:"Panelas de ferro fundido",        texto:"Para cozinhar em casa por muitos anos." },
-    { id:"p-taças",  nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos." },
+    { id:"p-tacas",  nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos." },
     { id:"p-cafe",   nome:"Cafeteira e jogo de xícaras",     texto:"Café da manhã com calma, todos os dias." },
     { id:"p-vaso",   nome:"Vasos de cerâmica",               texto:"Para as flores do jardim e da casa." },
     { id:"p-cama",   nome:"Jogo de cama de linho",           texto:"Lençóis macios para as primeiras noites em casa." }
@@ -580,7 +580,7 @@
   var LINKS = {
     "p-jantar": "",
     "p-panela": "",
-    "p-taças": "",
+    "p-tacas": "",
     "p-cafe": "",
     "p-vaso": "",
     "p-cama": "",
@@ -611,6 +611,11 @@
   }
 
   function emailValido(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function motivoErro(err){
+    if(!err) return "erro desconhecido";
+    return err.message || err.code || String(err);
+  }
 
   function docsDe(snap){
     var lista = (snap && snap.docs) ? snap.docs : (Array.isArray(snap) ? snap : []);
@@ -757,9 +762,10 @@
     btn.disabled = true;
     Promise.resolve(DB.doc("presentes/" + id).set({ nome: nome, em: Date.now() }))
       .then(function(){ setStatus("status-presentes", "Obrigado, " + nome + ". Presente marcado."); })
-      .catch(function(){
+      .catch(function(err){
         btn.disabled = false;
-        setStatus("status-presentes", "Não foi possível marcar. Confira se você tem permissão para editar esta página.", true);
+        console.error("presentes:", err);
+        setStatus("status-presentes", "Não foi possível marcar o presente. Motivo: " + motivoErro(err), true);
       });
   }
 
@@ -840,7 +846,10 @@
         setStatus("status-presenca", vai === "sim" ? "Presença confirmada. Até lá!" : "Obrigado por avisar. Sentiremos sua falta.");
         document.getElementById("form-presenca").reset();
       })
-      .catch(function(){ setStatus("status-presenca", "Não foi possível enviar. Tente de novo.", true); })
+      .catch(function(err){
+        console.error("presenca:", err);
+        setStatus("status-presenca", "Não foi possível enviar. Motivo: " + motivoErro(err), true);
+      })
       .then(function(){ btn.disabled = false; });
   });
 
