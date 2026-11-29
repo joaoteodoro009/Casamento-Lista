@@ -424,6 +424,22 @@
     .renda-boia,.abertura-rolar{animation:none}
     *{transition:none !important;animation:none !important}
   }
+
+  /* capa: pintura inteira, centralizada, com fundo desfocado */
+  .convite::before{content:"";position:absolute;inset:-40px;background:url("img/capa.jpg") center/cover;
+    filter:blur(28px) brightness(.62) saturate(.9);transform:scale(1.1)}
+  .convite-palco{inset:4vh 0}
+  .convite-capa{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+  .convite-acao{background:none;padding:0 1.25rem 4.5vh}
+  .btn-abrir{font-family:var(--serif-display);font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;
+    background:rgba(35,41,18,.35);color:var(--cream);border:1px solid rgba(246,241,227,.75);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:.95rem 2.4rem;border-radius:999px;
+    box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+  .btn-abrir:hover{background:var(--cream);color:var(--olive-950);transform:translateY(-2px)}
+  @media (max-aspect-ratio:3/4){
+    .convite-palco{inset:0}
+    .convite-capa{object-fit:cover;filter:none}
+  }
 </style>
 </head>
 <body>
@@ -434,7 +450,7 @@
   </div>
   <div class="petalas" aria-hidden="true"><i style="--x:8%;--t:11s;--d:0s;--w:16px"></i><i style="--x:22%;--t:14s;--d:3s;--w:20px"></i><i style="--x:37%;--t:12s;--d:6s;--w:14px"></i><i style="--x:51%;--t:16s;--d:1s;--w:22px"></i><i style="--x:64%;--t:13s;--d:4s;--w:17px"></i><i style="--x:78%;--t:15s;--d:2s;--w:19px"></i><i style="--x:90%;--t:12s;--d:7s;--w:15px"></i><i style="--x:30%;--t:17s;--d:9s;--w:21px"></i><i style="--x:70%;--t:18s;--d:10s;--w:14px"></i></div>
   <div class="convite-acao">
-    <button type="button" class="btn-abrir" id="btn-abrir">Entrar</button>
+    <button type="button" class="btn-abrir" id="btn-abrir">Abrir o convite</button>
   </div>
 </div>
 
