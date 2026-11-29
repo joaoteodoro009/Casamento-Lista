@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lista de presença · Marcos & Raquel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Libre+Caslon+Text:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive-950:#232912; --olive-800:#3d4620; --olive-700:#4f5b2c; --olive-500:#7a8a48; --olive-200:#d9dec0;
+    --cream:#f6f1e3; --white:#ffffff; --ink:#2a2e1c; --erro:#7a2b1d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Libre Caslon Text",Georgia,serif;font-size:16px;line-height:1.6}
+  header{padding:2rem 1.25rem 1rem;text-align:center;border-bottom:1px solid var(--olive-200);background:var(--cream)}
+  header .script{display:block;font-family:"Pinyon Script",cursive;font-size:3rem;color:var(--olive-700);line-height:1.1}
+  header h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:1.5rem;margin:.25rem 0 0;color:var(--olive-950)}
+  main{max-width:1000px;margin:0 auto;padding:2rem 1.25rem 4rem}
+  .painel{background:var(--white);padding:1.75rem;box-shadow:0 0 0 1px var(--olive-200), 0 24px 40px -32px rgba(35,41,18,.55)}
+  h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 .75rem;color:var(--olive-950)}
+  p{margin:.4rem 0}
+  label{display:block;font-weight:700;font-size:.95rem;margin:0 0 .35rem}
+  input[type=email],input[type=text]{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid var(--olive-500);background:var(--cream);border-radius:0}
+  .campo{margin-bottom:1rem}
+  button{font-family:"Fraunces",Georgia,serif;font-size:1rem;background:var(--olive-700);color:var(--white);border:1px solid var(--olive-700);padding:.65rem 1.2rem;cursor:pointer;border-radius:0}
+  button:hover{background:var(--olive-800)}
+  button.secundario{background:none;color:var(--olive-800)}
+  button.secundario:hover{background:var(--olive-200)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .acoes{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+  .resumo div{background:var(--cream);padding:1rem;border:1px solid var(--olive-200)}
+  .resumo strong{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.8rem;color:var(--olive-700);font-weight:600}
+  .resumo span{font-size:.9rem;color:var(--olive-800)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--olive-200);vertical-align:top}
+  th{font-family:"Fraunces",Georgia,serif;font-weight:600;color:var(--olive-800);font-size:.9rem}
+  .sim{color:var(--olive-700);font-weight:700}
+  .nao{color:#8a4b2a;font-weight:700}
+  .recado{font-style:italic;color:var(--olive-800);max-width:32ch}
+  .status{min-height:1.4rem;margin:.75rem 0 0;color:var(--olive-800)}
+  .status.erro{color:var(--erro)}
+  .vazio{padding:2rem 0;text-align:center;color:var(--olive-800)}
+  [hidden]{display:none !important}
+  @media (max-width:640px){
+    table thead{display:none}
+    table, tbody, tr, td{display:block;width:100%}
+    tr{border-bottom:1px solid var(--olive-200);padding:.6rem 0}
+    td{border:0;padding:.2rem 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="script">Marcos &amp; Raquel</span>
+  <h1>Lista de presença</h1>
+</header>
+
+<main>
+
+  <section id="entrar" class="painel" hidden>
+    <h2>Entrar</h2>
+    <p>Informe o e-mail de administrador. Enviaremos um link e um código de acesso.</p>
+    <form id="form-email" novalidate>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" autocomplete="email" required>
+      </div>
+      <button type="submit" id="btn-enviar">Enviar link de acesso</button>
+    </form>
+
+    <form id="form-codigo" novalidate hidden style="margin-top:1.5rem">
+      <div class="campo">
+        <label for="codigo">Código recebido por e-mail</label>
+        <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+      </div>
+      <button type="submit">Confirmar código</button>
+    </form>
+    <p class="status" id="status-entrar" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="lista" class="painel" hidden>
+    <div class="acoes" style="justify-content:space-between">
+      <h2 style="margin:0">Confirmações</h2>
+      <div class="acoes" style="margin:0">
+        <button type="button" class="secundario" id="btn-atualizar">Atualizar</button>
+        <button type="button" class="secundario" id="btn-copiar">Copiar lista</button>
+        <button type="button" class="secundario" id="btn-sair">Sair</button>
+      </div>
+    </div>
+
+    <div class="resumo">
+      <div><strong id="n-sim">0</strong><span>confirmaram presença</span></div>
+      <div><strong id="n-pessoas">0</strong><span>pessoas no total</span></div>
+      <div><strong id="n-nao">0</strong><span>não poderão ir</span></div>
+    </div>
+
+    <div id="tabela-wrap"></div>
+    <p class="status" id="status-lista" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var SUPABASE_URL = "https://xqobtukiiuytmudqrlil.supabase.co";
+  var SUPABASE_KEY = "sb_publishable__cZQBhZ6oFKrKW2WY9eChA_wZ-6MeT9";
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" }
+  });
+
+  var dadosAtuais = [];
+  var canal = null;
+
+  function $(id){ return document.getElementById(id); }
+  function status(id, texto, erro){
+    var s = $(id);
+    s.textContent = texto || "";
+    s.classList.toggle("erro", !!erro);
+  }
+  function motivo(err){ return (err && (err.message || err.code)) || "erro desconhecido"; }
+  function mostrar(secao){
+    ["entrar","lista"].forEach(function(id){ $(id).hidden = id !== secao; });
+  }
+
+  /* ---------- Entrar por e-mail (link ou código) ---------- */
+  var emailAtual = "";
+  var urlRetorno = location.origin + location.pathname;
+
+  $("form-email").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("email").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ status("status-entrar", "Informe um e-mail válido.", true); return; }
+    emailAtual = email;
+    var btn = $("btn-enviar");
+    btn.disabled = true;
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: urlRetorno, shouldCreateUser: true } })
+      .then(function(res){
+        if(res.error) throw res.error;
+        status("status-entrar", "Enviamos um link e um código para " + email + ". Abra o e-mail e clique no link, ou digite o código abaixo.");
+        $("form-codigo").hidden = false;
+      })
+      .catch(function(err){ status("status-entrar", "Não foi possível enviar. Motivo: " + motivo(err), true); })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  $("form-codigo").addEventListener("submit", function(e){
+    e.preventDefault();
+    var token = $("codigo").value.trim();
+    if(!token){ status("status-entrar", "Digite o código recebido.", true); return; }
+    sb.auth.verifyOtp({ email: emailAtual, token: token, type: "email" })
+      .then(function(res){
+        if(res.error) throw res.error;
+        iniciarPainel();
+      })
+      .catch(function(err){ status("status-entrar", "Código inválido ou expirado. Motivo: " + motivo(err), true); });
+  });
+
+  $("btn-sair").addEventListener("click", function(){
+    sb.auth.signOut().then(function(){
+      if(canal){ sb.removeChannel(canal); canal = null; }
+      mostrar("entrar");
+      status("status-entrar", "Você saiu.");
+    });
+  });
+
+  /* ---------- Lista ---------- */
+  function iniciarPainel(){
+    mostrar("lista");
+    carregar();
+    if(!canal){
+      canal = sb.channel("confirmacoes-admin")
+        .on("postgres_changes", { event: "*", schema: "public", table: "confirmacoes" }, function(){ carregar(); })
+        .subscribe();
+    }
+  }
+
+  function carregar(){
+    status("status-lista", "Carregando...");
+    sb.from("confirmacoes").select("*").order("created_at", { ascending: false })
+      .then(function(res){
+        if(res.error) throw res.error;
+        dadosAtuais = res.data || [];
+        desenhar();
+        status("status-lista", "");
+      })
+      .catch(function(err){
+        dadosAtuais = [];
+        desenhar();
+        status("status-lista", "Não foi possível carregar. Motivo: " + motivo(err) + ". Confirme se este e-mail está na lista de administradores.", true);
+      });
+  }
+
+  function celula(texto, classe){
+    var td = document.createElement("td");
+    if(classe) td.className = classe;
+    td.textContent = texto;
+    return td;
+  }
+
+  function desenhar(){
+    var wrap = $("tabela-wrap");
+    wrap.textContent = "";
+    var sim = dadosAtuais.filter(function(d){ return d.vai === "sim"; });
+    var nao = dadosAtuais.filter(function(d){ return d.vai === "nao"; });
+    var pessoas = sim.reduce(function(total, d){ return total + (d.pessoas || 0); }, 0);
+    $("n-sim").textContent = sim.length;
+    $("n-pessoas").textContent = pessoas;
+    $("n-nao").textContent = nao.length;
+
+    if(!dadosAtuais.length){
+      var vazio = document.createElement("p");
+      vazio.className = "vazio";
+      vazio.textContent = "Ainda não há confirmações.";
+      wrap.appendChild(vazio);
+      return;
+    }
+
+    var tabela = document.createElement("table");
+    var cab = document.createElement("thead");
+    var linhaCab = document.createElement("tr");
+    ["Nome", "E-mail", "Presença", "Pessoas", "Recado", "Enviado em"].forEach(function(t){
+      var th = document.createElement("th"); th.textContent = t; linhaCab.appendChild(th);
+    });
+    cab.appendChild(linhaCab);
+    tabela.appendChild(cab);
+
+    var corpo = document.createElement("tbody");
+    dadosAtuais.forEach(function(d){
+      var tr = document.createElement("tr");
+      tr.appendChild(celula(d.nome));
+      tr.appendChild(celula(d.email));
+      tr.appendChild(celula(d.vai === "sim" ? "Vai" : "Não vai", d.vai === "sim" ? "sim" : "nao"));
+      tr.appendChild(celula(d.vai === "sim" ? String(d.pessoas) : "—"));
+      tr.appendChild(celula(d.recado || "", "recado"));
+      tr.appendChild(celula(new Date(d.created_at).toLocaleString("pt-BR")));
+      corpo.appendChild(tr);
+    });
+    tabela.appendChild(corpo);
+    wrap.appendChild(tabela);
+  }
+
+  $("btn-atualizar").addEventListener("click", carregar);
+
+  $("btn-copiar").addEventListener("click", function(){
+    if(!dadosAtuais.length){ status("status-lista", "Nada para copiar ainda."); return; }
+    var linhas = dadosAtuais.map(function(d){
+      var presenca = d.vai === "sim" ? "vai (" + d.pessoas + (d.pessoas === 1 ? " pessoa" : " pessoas") + ")" : "não vai";
+      return d.nome + " · " + d.email + " · " + presenca + (d.recado ? " · recado: " + d.recado : "");
+    });
+    navigator.clipboard.writeText(linhas.join("\n"))
+      .then(function(){ status("status-lista", "Lista copiada."); })
+      .catch(function(err){ status("status-lista", "Não foi possível copiar. Motivo: " + motivo(err), true); });
+  });
+
+  /* ---------- Início: já logado? ---------- */
+  sb.auth.getSession().then(function(res){
+    if(res.data && res.data.session) iniciarPainel();
+    else mostrar("entrar");
+  });
+})();
+</script>
+</body>
+</html>

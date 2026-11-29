@@ -17,7 +17,6 @@
     --olive-300:#b7bf90;
     --olive-200:#d9dec0;
     --cream:#f6f1e3;
-    --cream-2:#efe8d2;
     --white:#ffffff;
     --ink:#2a2e1c;
     --serif-display:"Fraunces", "Georgia", serif;
@@ -28,18 +27,12 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    color:var(--ink);
-    font-family:var(--serif-text);
-    font-size:1.0625rem;
-    line-height:1.7;
+    margin:0;color:var(--ink);font-family:var(--serif-text);font-size:1.0625rem;line-height:1.7;
     background-color:var(--cream);
     background-image:
       linear-gradient(180deg, rgba(246,241,227,.80) 0%, rgba(246,241,227,.92) 60%, rgba(246,241,227,.98) 100%),
       url("img/fundo.jpg");
-    background-size:cover, cover;
-    background-position:center, center;
-    background-attachment:fixed, fixed;
+    background-size:cover, cover;background-position:center, center;background-attachment:fixed, fixed;
     overflow-x:hidden;
   }
   a{color:var(--olive-700)}
@@ -49,13 +42,10 @@
   /* ---------- Convite em envelope (3D) ---------- */
   .convite{
     position:fixed;inset:0;z-index:50;
-    background-color:var(--cream);
-    background-image:var(--grain), url("img/fundo.jpg");
-    background-size:auto, cover;
-    background-position:center;
+    background-color:var(--cream);background-image:var(--grain), url("img/fundo.jpg");
+    background-size:auto, cover;background-position:center;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.25rem;
-    padding:1.25rem;
-    transition:opacity 1s ease, visibility 1s;
+    padding:1.25rem;transition:opacity 1s ease, visibility 1s;
   }
   .convite::before{content:"";position:absolute;inset:0;background:rgba(246,241,227,.78);pointer-events:none}
   .convite > *{position:relative}
@@ -66,13 +56,11 @@
   .corpo{
     position:absolute;inset:0;z-index:1;
     background:linear-gradient(160deg,#fdfbf3 0%,#efe9d6 100%);
-    border:1px solid var(--olive-200);
-    box-shadow:0 26px 50px -22px rgba(35,41,18,.55);
+    border:1px solid var(--olive-200);box-shadow:0 26px 50px -22px rgba(35,41,18,.55);
   }
   .carta{
     position:absolute;left:16px;right:16px;top:14px;height:196px;z-index:2;
-    background:var(--white);
-    border:1px solid var(--olive-200);
+    background:var(--white);border:1px solid var(--olive-200);
     padding:1.1rem 1rem;text-align:center;
     transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .7s;
   }
@@ -87,115 +75,83 @@
   .aba{
     position:absolute;left:0;right:0;top:0;height:58%;z-index:4;
     background:linear-gradient(180deg,#fbfaf3 0%,#eee9d7 100%);
-    clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:50% 0;
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;
     transition:transform .9s cubic-bezier(.4,0,.2,1);
   }
   .selo{
-    position:absolute;left:50%;top:58%;z-index:5;
-    width:62px;height:62px;border-radius:50%;
+    position:absolute;left:50%;top:58%;z-index:5;width:62px;height:62px;border-radius:50%;
     transform:translate(-50%,-50%);
     background:radial-gradient(circle at 35% 30%,#8e9e58 0%,var(--olive-700) 55%,var(--olive-800) 100%);
-    color:var(--white);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--script);font-size:1.4rem;
-    box-shadow:0 8px 16px -6px rgba(35,41,18,.7);
+    color:var(--white);display:flex;align-items:center;justify-content:center;
+    font-family:var(--script);font-size:1.4rem;box-shadow:0 8px 16px -6px rgba(35,41,18,.7);
     transition:opacity .45s ease;
   }
   .convite.aberto .aba{transform:rotateX(180deg)}
   .convite.aberto .carta{transform:translateY(-150px)}
   .convite.aberto .selo{opacity:0}
   .btn-abrir{
-    font-family:var(--serif-display);font-size:1.1rem;
-    background:var(--olive-700);color:var(--white);
+    font-family:var(--serif-display);font-size:1.1rem;background:var(--olive-700);color:var(--white);
     border:1px solid var(--olive-700);padding:.8rem 1.8rem;cursor:pointer;
     transition:transform .3s ease, background .2s ease;
   }
   .btn-abrir:hover{background:var(--olive-800);transform:translateZ(12px) translateY(-2px)}
   .pular{
-    background:none;border:0;color:var(--olive-800);cursor:pointer;
-    font-family:var(--serif-display);font-size:.95rem;
-    text-decoration:underline;text-underline-offset:3px;
+    background:none;border:0;color:var(--olive-800);cursor:pointer;font-family:var(--serif-display);
+    font-size:.95rem;text-decoration:underline;text-underline-offset:3px;
   }
 
   /* ---------- Navegação ---------- */
-  .top{
-    position:sticky;top:0;z-index:10;
-    background:rgba(246,241,227,.94);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--olive-200);
-  }
+  .top{position:sticky;top:0;z-index:10;background:rgba(246,241,227,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--olive-200)}
   .top nav{
-    max-width:980px;margin:0 auto;padding:.9rem 1.25rem;
-    display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap;
+    max-width:980px;margin:0 auto;padding:.9rem 1.25rem;display:flex;justify-content:center;gap:1.6rem;flex-wrap:wrap;
     font-family:var(--serif-display);font-size:1rem;
   }
   .top a{color:var(--olive-800);text-decoration:none;padding:.15rem 0;border-bottom:1px solid transparent}
   .top a:hover{border-bottom-color:var(--olive-700)}
 
-  /* ---------- Molduras de pintura antiga ---------- */
+  /* ---------- Molduras ---------- */
   .moldura{
-    position:relative;
-    background:var(--cream);
-    padding:12px;
-    box-shadow:
-      0 0 0 1px var(--olive-500),
-      0 0 0 10px var(--cream),
-      0 0 0 11px var(--olive-300),
-      0 40px 60px -32px rgba(35,41,18,.65);
+    position:relative;background:var(--cream);padding:12px;
+    box-shadow:0 0 0 1px var(--olive-500), 0 0 0 10px var(--cream), 0 0 0 11px var(--olive-300), 0 40px 60px -32px rgba(35,41,18,.65);
     transform-style:preserve-3d;
   }
   .moldura img{width:100%;height:100%;object-fit:cover}
   .moldura-arco{
-    width:min(360px,84vw);aspect-ratio:3/4;
-    border-radius:999px 999px 0 0;
-    overflow:hidden;position:relative;
-    box-shadow:
-      0 0 0 1px var(--olive-500),
-      0 0 0 10px var(--cream),
-      0 0 0 11px var(--olive-300),
-      0 44px 60px -30px rgba(35,41,18,.7);
-    margin:0 auto;
-    transform-style:preserve-3d;
+    width:min(360px,84vw);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px var(--olive-500), 0 0 0 10px var(--cream), 0 0 0 11px var(--olive-300), 0 44px 60px -30px rgba(35,41,18,.7);
+    margin:0 auto;transform-style:preserve-3d;
   }
   .moldura-arco img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
   .moldura-arco::after{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
-    transform:translateX(-120%);
-    animation:brilho 6s ease-in-out 2.5s infinite;
+    transform:translateX(-120%);animation:brilho 6s ease-in-out 2.5s infinite;
   }
 
   /* ---------- Início ---------- */
-  .hero{text-align:center;padding:3.5rem 1.25rem 3.5rem;max-width:800px;margin:0 auto;position:relative;overflow:hidden}
+  .hero{text-align:center;padding:3.5rem 1.25rem;max-width:800px;margin:0 auto;position:relative;overflow:hidden}
   .folhas{position:absolute;inset:0;pointer-events:none;z-index:0}
   .folhas span{
-    position:absolute;top:-40px;left:var(--x);
-    width:16px;height:24px;
+    position:absolute;top:-40px;left:var(--x);width:16px;height:24px;
     background:radial-gradient(ellipse at 40% 35%,#c9d09b 0%,#6f7f3e 70%);
-    border-radius:80% 0 80% 0;opacity:.75;
-    animation:cair var(--t) linear var(--d) infinite;
+    border-radius:80% 0 80% 0;opacity:.75;animation:cair var(--t) linear var(--d) infinite;
   }
   .hero > *:not(.folhas){position:relative;z-index:1}
   .monograma{
-    display:flex;justify-content:center;align-items:baseline;
-    font-family:var(--script);font-size:clamp(4rem,11vw,6.5rem);line-height:1;
-    color:var(--olive-700);margin:2rem 0 .25rem;
+    display:flex;justify-content:center;align-items:baseline;font-family:var(--script);
+    font-size:clamp(4rem,11vw,6.5rem);line-height:1;color:var(--olive-700);margin:2rem 0 .25rem;
   }
   .monograma span:last-child{margin-left:-.28em;color:var(--olive-800)}
   .names{
-    font-family:var(--serif-display);font-weight:300;
-    font-variation-settings:"opsz" 144, "SOFT" 50;
-    font-size:clamp(2.4rem,6.5vw,4.4rem);
-    line-height:1.02;margin:0 0 1rem;color:var(--olive-950);letter-spacing:-.01em;
+    font-family:var(--serif-display);font-weight:300;font-variation-settings:"opsz" 144, "SOFT" 50;
+    font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.02;margin:0 0 1rem;color:var(--olive-950);letter-spacing:-.01em;
   }
   .names em{font-style:italic;font-weight:300;color:var(--olive-700)}
   .when{font-family:var(--serif-display);font-size:1.35rem;font-variation-settings:"opsz" 36;color:var(--olive-800);margin:0 0 .35rem}
   .where{margin:0;color:var(--olive-800)}
   .countdown{
-    display:inline-block;margin:2rem auto 0;padding:.6rem 1.4rem;
-    font-family:var(--serif-display);font-size:1.05rem;color:var(--olive-800);
-    background:rgba(246,241,227,.85);border:1px solid var(--olive-300);
+    display:inline-block;margin:2rem auto 0;padding:.6rem 1.4rem;font-family:var(--serif-display);font-size:1.05rem;
+    color:var(--olive-800);background:rgba(246,241,227,.85);border:1px solid var(--olive-300);
   }
   .arco-wrap{margin-top:2.5rem;perspective:1200px}
 
@@ -203,22 +159,13 @@
   section{max-width:980px;margin:0 auto;padding:4.5rem 1.25rem}
   .secao-titulo{text-align:center;margin:0 0 .4rem;line-height:1}
   .secao-titulo .caps{
-    display:block;font-family:var(--serif-display);font-weight:400;
-    font-variation-settings:"opsz" 36;font-size:clamp(1.5rem,4vw,2.1rem);
-    letter-spacing:.14em;color:var(--olive-700);margin-bottom:-.1em;
+    display:block;font-family:var(--serif-display);font-weight:400;font-variation-settings:"opsz" 36;
+    font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:.14em;color:var(--olive-700);margin-bottom:-.1em;
   }
-  .secao-titulo .script{
-    display:block;font-family:var(--script);font-weight:400;
-    font-size:clamp(3.2rem,9vw,5.2rem);color:var(--olive-700);
-  }
+  .secao-titulo .script{display:block;font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,9vw,5.2rem);color:var(--olive-700)}
   .lede{max-width:58ch;margin:1.25rem auto 2.5rem;text-align:center;color:var(--olive-800)}
-
   .quadro{padding:3.5rem 1.25rem;max-width:980px;margin:0 auto}
   .quadro .moldura{max-width:720px;margin:0 auto}
-  .quadro .legenda{
-    text-align:center;font-family:var(--serif-display);font-style:italic;
-    color:var(--olive-800);margin:1.5rem 0 0;
-  }
 
   /* Programação */
   .programa{max-width:520px}
@@ -228,15 +175,14 @@
   .programa .hora{display:block;font-family:var(--serif-display);font-weight:600;font-size:1.2rem;color:var(--olive-700)}
   .programa .evento{display:block;letter-spacing:.16em;text-transform:uppercase;font-size:.88rem;color:var(--olive-500);margin-top:.15rem}
 
-  /* Painéis (cartões creme) */
   .painel{background:var(--white);padding:2.25rem 2rem;box-shadow:0 0 0 1px var(--olive-200), 0 30px 50px -36px rgba(35,41,18,.55)}
 
   /* ---------- Formulário ---------- */
   label{display:block;font-weight:700;font-size:.95rem;margin:0 0 .35rem;color:var(--olive-950)}
   .field{margin-bottom:1.25rem}
   input[type=text],input[type=email],select,textarea{
-    width:100%;font:inherit;font-size:1rem;color:var(--ink);
-    background:var(--cream);border:1px solid var(--olive-500);border-radius:0;padding:.7rem .8rem;
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);
+    border:1px solid var(--olive-500);border-radius:0;padding:.7rem .8rem;
   }
   textarea{min-height:96px;resize:vertical}
   fieldset{border:0;padding:0;margin:0 0 1.25rem}
@@ -244,65 +190,42 @@
   .choice{display:flex;gap:.6rem;align-items:center;margin:.4rem 0;cursor:pointer}
   .choice input{accent-color:var(--olive-700);width:1.1rem;height:1.1rem}
   .ajuda{margin:.35rem 0 0;font-size:.88rem;color:var(--olive-500)}
-
   button{
-    font:inherit;font-family:var(--serif-display);font-size:1.05rem;
-    background:var(--olive-700);color:var(--white);
-    border:1px solid var(--olive-700);border-radius:0;
-    padding:.75rem 1.5rem;cursor:pointer;
+    font:inherit;font-family:var(--serif-display);font-size:1.05rem;background:var(--olive-700);color:var(--white);
+    border:1px solid var(--olive-700);border-radius:0;padding:.75rem 1.5rem;cursor:pointer;
     transition:transform .25s ease, background .2s ease, color .2s ease;
   }
   button:hover{background:var(--olive-800);border-color:var(--olive-800);transform:translateY(-2px)}
   button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-  button.ghost{background:transparent;color:var(--olive-800);border-color:var(--olive-700)}
-  button.ghost:hover{background:var(--olive-700);color:var(--white)}
   .btn-link{
-    display:inline-block;font-family:var(--serif-display);font-size:1.05rem;
-    color:var(--olive-800);border:1px solid var(--olive-700);padding:.75rem 1.5rem;text-decoration:none;
+    display:inline-block;font-family:var(--serif-display);font-size:1.05rem;color:var(--olive-800);
+    border:1px solid var(--olive-700);padding:.75rem 1.5rem;text-decoration:none;
     transition:background .2s ease, color .2s ease, transform .25s ease;
   }
   .btn-link:hover{background:var(--olive-700);color:var(--white);transform:translateY(-2px)}
-
   .status{min-height:1.5rem;margin:1rem 0 0;color:var(--olive-800)}
   .status.error{color:#7a2b1d}
 
   /* ---------- Presentes e lua de mel ---------- */
   .grade{display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));perspective:1200px}
   .gift{
-    background:var(--white);
-    padding:1.6rem 1.4rem 1.4rem;
-    display:flex;flex-direction:column;gap:.75rem;
+    background:var(--white);padding:1.6rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.75rem;
     box-shadow:0 0 0 1px var(--olive-200), 0 26px 40px -30px rgba(35,41,18,.6);
   }
   .gift-img{width:100%;aspect-ratio:1/1;object-fit:cover;margin:-.4rem 0 .3rem;box-shadow:0 0 0 1px var(--olive-200)}
   .gift h3{font-family:var(--serif-display);font-weight:400;font-size:1.35rem;line-height:1.2;margin:0;color:var(--olive-950)}
   .gift p{margin:0;color:var(--olive-800);font-size:.97rem}
-  .gift.taken{background:var(--cream);box-shadow:0 0 0 1px var(--olive-300) inset}
-  .gift.taken h3{color:var(--olive-500);text-decoration:line-through;text-decoration-thickness:1px}
-  .claim{margin-top:auto;display:flex;flex-direction:column;gap:.5rem}
-  .claim input{padding:.55rem .7rem}
-  .taken-by{font-size:.95rem;color:var(--olive-800);margin:0}
-
   .pack{
-    background:var(--white);
-    padding:2.4rem 1.6rem 1.7rem;text-align:center;
-    display:flex;flex-direction:column;gap:.9rem;align-items:center;
-    border-radius:999px 999px 0 0;
+    background:var(--white);padding:2.4rem 1.6rem 1.7rem;text-align:center;
+    display:flex;flex-direction:column;gap:.9rem;align-items:center;border-radius:999px 999px 0 0;
     box-shadow:0 0 0 1px var(--olive-200), 0 26px 40px -30px rgba(35,41,18,.6);
   }
   .pack h3{font-family:var(--serif-display);font-weight:400;font-size:1.5rem;margin:0;color:var(--olive-950)}
   .pack p{margin:0;color:var(--olive-800);max-width:28ch}
   .pack .nights{font-family:var(--script);font-size:1.9rem;color:var(--olive-700);line-height:1}
-  .pack .claim{width:100%}
-  .pack.taken{background:var(--cream)}
-  .pack.taken h3{color:var(--olive-500)}
-
-  a.comprar{
-    font-family:var(--serif-display);font-size:.98rem;color:var(--olive-700);
-    text-decoration:none;border-bottom:1px solid var(--olive-500);align-self:flex-start;
-  }
-  a.comprar:hover{border-bottom-color:var(--olive-700)}
-  .pack a.comprar{align-self:center}
+  .btn-comprar{align-self:flex-start;margin-top:auto;background:var(--olive-700);color:var(--white)}
+  .btn-comprar:hover{background:var(--olive-800);color:var(--white)}
+  .pack .btn-comprar{align-self:center}
 
   /* ---------- Local ---------- */
   .local-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem;align-items:center}
@@ -310,45 +233,23 @@
   .endereco{font-size:1.08rem;color:var(--olive-950);margin:0 0 1.5rem}
   .endereco strong{font-family:var(--serif-display);font-weight:600;font-size:1.3rem}
 
-  /* ---------- Administração ---------- */
-  .admin{max-width:980px;margin:0 auto;padding:3rem 1.25rem 4rem}
-  .admin[hidden]{display:none}
-  .admin .painel{padding:2rem}
-  .admin h2{font-family:var(--serif-display);font-weight:400;font-size:1.8rem;color:var(--olive-950);margin:0 0 .4rem}
-  .admin .resumo{margin:0 0 1rem;color:var(--olive-800)}
-  .tabela-wrap{overflow-x:auto;border:1px solid var(--olive-200);margin-top:1rem}
-  table{width:100%;border-collapse:collapse;font-size:.95rem}
-  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--olive-200);vertical-align:top}
-  th{font-family:var(--serif-display);font-weight:600;color:var(--olive-950);background:var(--cream)}
-  td.recado{max-width:30ch}
-
   footer{text-align:center;padding:3.5rem 1.25rem 4.5rem;color:var(--olive-800);font-family:var(--serif-display)}
   footer .script{display:block;font-family:var(--script);font-size:2.6rem;color:var(--olive-700);line-height:1.2}
   footer p{margin:.25rem 0}
 
-  /* ---------- Revelação 3D ao rolar ---------- */
+  /* ---------- Animações ---------- */
   .js .reveal{
-    opacity:0;
-    transform:perspective(1000px) rotateX(14deg) translate3d(0,40px,0);
-    transform-origin:50% 100%;
+    opacity:0;transform:perspective(1000px) rotateX(14deg) translate3d(0,40px,0);transform-origin:50% 100%;
     transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
   }
   .js .reveal.visivel{opacity:1;transform:none}
-
-  /* Cards 3D: inclinam com o cursor */
   .tilt{transition:transform .35s ease, box-shadow .35s ease;transform-style:preserve-3d}
   .tilt:hover{box-shadow:0 0 0 1px var(--olive-300), 0 40px 50px -30px rgba(35,41,18,.7)}
-
-  /* Parallax da pintura do lago */
   .parallax{overflow:hidden;position:relative}
   .parallax img{will-change:transform;transform:scale(1.12)}
 
-  @keyframes cair{
-    0%{transform:translate3d(0,-40px,0) rotate3d(1,1,0,0deg)}
-    100%{transform:translate3d(70px,110vh,0) rotate3d(1,1,0,720deg)}
-  }
+  @keyframes cair{0%{transform:translate3d(0,-40px,0) rotate3d(1,1,0,0deg)}100%{transform:translate3d(70px,110vh,0) rotate3d(1,1,0,720deg)}}
   @keyframes brilho{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
-  @keyframes flutuar{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
 
   @media (max-width:760px){
     .local-grid{grid-template-columns:1fr;gap:2rem}
@@ -365,7 +266,6 @@
 </head>
 <body>
 
-<!-- Convite em envelope: abre ao clicar e some na sequência -->
 <div class="convite" id="convite" role="dialog" aria-modal="true" aria-labelledby="convite-titulo">
   <div class="cena">
     <div class="envelope">
@@ -394,7 +294,6 @@
     <a href="#presentes">Presentes</a>
     <a href="#lua-de-mel">Lua de mel</a>
     <a href="#local">Local</a>
-    <a href="#admin" id="link-admin" hidden>Confirmações</a>
   </nav>
 </header>
 
@@ -430,7 +329,7 @@
   </div>
 </section>
 
-<section class="programa" id="programacao" aria-labelledby="h-programa">
+<section class="programa" id="programacao" aria-labelledby="h-programa" style="margin:0 auto">
   <h2 class="secao-titulo reveal" id="h-programa">
     <span class="caps">Programação</span>
     <span class="script">do dia</span>
@@ -499,9 +398,8 @@
     <span class="caps">Lista de</span>
     <span class="script">presentes</span>
   </h2>
-  <p class="lede reveal">Escolha um item e avise quem vai presentear. Quando alguém marcar um presente, ele some da lista para os outros convidados.</p>
+  <p class="lede reveal">Escolha um presente e compre pelo link de cada item.</p>
   <div class="grade" id="grade-presentes"></div>
-  <p class="status" id="status-presentes" role="status" aria-live="polite"></p>
 </section>
 
 <section id="lua-de-mel" aria-labelledby="h-lua">
@@ -509,7 +407,7 @@
     <span class="caps">Lua de</span>
     <span class="script">mel</span>
   </h2>
-  <p class="lede reveal">Três ideias de viagem para a nossa lua de mel. Quem quiser ajudar pode escolher um pacote e contribuir com a viagem.</p>
+  <p class="lede reveal">Três ideias de viagem para a nossa lua de mel. Veja cada pacote e as informações de cada um.</p>
   <div class="grade" id="grade-lua"></div>
 </section>
 
@@ -534,23 +432,6 @@
   </div>
 </section>
 
-<section class="admin" id="admin" aria-labelledby="h-admin" hidden>
-  <div class="painel">
-    <h2 id="h-admin">Confirmações</h2>
-    <p class="resumo" id="resumo-admin"></p>
-    <button type="button" class="ghost" id="btn-copiar">Copiar lista para planilha</button>
-    <p class="status" id="status-admin" role="status" aria-live="polite"></p>
-    <div class="tabela-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Vai?</th><th scope="col">Pessoas</th><th scope="col">Recado</th><th scope="col">Enviado em</th></tr>
-        </thead>
-        <tbody id="corpo-admin"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -558,43 +439,30 @@
   <p>17 · 01 · 2027</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  /* ---------- Configuração do Supabase (chave pública, pode ficar no site) ---------- */
+  var SUPABASE_URL = "https://xqobtukiiuytmudqrlil.supabase.co";
+  var SUPABASE_KEY = "sb_publishable__cZQBhZ6oFKrKW2WY9eChA_wZ-6MeT9";
+  var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
   /* ---------- Dados ---------- */
   var PRESENTES = [
-    { id:"p-cesto", nome:"Cesto de roupa suja de bambu", texto:"Com tampa e alças de corda, para guardar a roupa com discrição.", img:"img/cesto.jpg" },
-    { id:"p-jantar", nome:"Aparelho de jantar em porcelana", texto:"Um conjunto para doze pessoas, com travessas de servir." },
-    { id:"p-panela", nome:"Panelas de ferro fundido",        texto:"Para cozinhar em casa por muitos anos." },
-    { id:"p-tacas",  nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos." },
-    { id:"p-cafe",   nome:"Cafeteira e jogo de xícaras",     texto:"Café da manhã com calma, todos os dias." },
-    { id:"p-vaso",   nome:"Vasos de cerâmica",               texto:"Para as flores do jardim e da casa." },
-    { id:"p-cama",   nome:"Jogo de cama de linho",           texto:"Lençóis macios para as primeiras noites em casa." }
+    { nome:"Cesto de roupa suja de bambu", texto:"Com tampa e alças de corda, para guardar a roupa com discrição.", img:"img/cesto.jpg", link:"https://www.mercadolivre.com.br/cesto-organizador-de-roupa-bambu-eps-3903-com-tampa-forro-e-alcas-dobravel-epsilon-grande/p/MLB81834421?pdp_filters=item_id%3AMLB5906825460&matt_event_ts=1795959793296&matt_d2id=10ea3cb6-a5ce-42e3-97da-b5188637cfc6&matt_tracing_id=0a37176c-52d7-4d89-8a73-59fd0738dcc3#polycard_client=recommendations_home_affiliate-profile&wid=MLB5906825460&sid=recommendations-landings-me&reco_backend=item_decorator&reco_client=home_affiliate-profile&matt_tool_id=54521903&reco_item_pos=0&source=affiliate-profile&reco_backend_type=function&reco_id=ad70182e-6d60-4799-a60d-d36e90fa5420&tracking_id=72cfed15-f3d0-4d1c-8ecc-7e5538c20a10&c_id=/home/card-featured/element&c_uid=899379d8-17aa-4f6e-9749-f1013a3350b3" },
+    { nome:"Aparelho de jantar em porcelana", texto:"Um conjunto para doze pessoas, com travessas de servir.", link:"" },
+    { nome:"Panelas de ferro fundido",        texto:"Para cozinhar em casa por muitos anos.", link:"" },
+    { nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos.", link:"" },
+    { nome:"Cafeteira e jogo de xícaras",     texto:"Café da manhã com calma, todos os dias.", link:"" },
+    { nome:"Vasos de cerâmica",               texto:"Para as flores do jardim e da casa.", link:"" },
+    { nome:"Jogo de cama de linho",           texto:"Lençóis macios para as primeiras noites em casa.", link:"" }
   ];
 
   var LUA_DE_MEL = [
-    { id:"lm-serra",   nome:"Serra da Mantiqueira", noites:"4 noites",  texto:"Chalé com lareira, trilhas e vinícolas da região." },
-    { id:"lm-litoral", nome:"Litoral nordestino",   noites:"6 noites",  texto:"Praia, piscina e passeios de barco pelas praias." },
-    { id:"lm-europa",  nome:"Portugal",             noites:"10 noites", texto:"Lisboa, Porto e um fim de semana na costa." }
+    { nome:"Serra da Mantiqueira", noites:"4 noites",  texto:"Chalé com lareira, trilhas e vinícolas da região.", link:"" },
+    { nome:"Litoral nordestino",   noites:"6 noites",  texto:"Praia, piscina e passeios de barco pelas praias.", link:"" },
+    { nome:"Portugal",             noites:"10 noites", texto:"Lisboa, Porto e um fim de semana na costa.", link:"" }
   ];
-
-  /* Links de compra: cole o endereço completo (https://...) em cada item.
-     Deixe vazio se o item não tiver link. */
-  var LINKS = {
-    "p-cesto": "",
-    "p-jantar": "",
-    "p-panela": "",
-    "p-tacas": "",
-    "p-cafe": "",
-    "p-vaso": "",
-    "p-cama": "",
-    "lm-serra": "",
-    "lm-litoral": "",
-    "lm-europa": ""
-  };
-
-  var STATE = { presenca:[], presentes:{}, isOwner:false };
-  var DB = null;
-  var MY_ID = null;
 
   /* ---------- Ajudantes ---------- */
   function el(tag, attrs, children){
@@ -606,35 +474,20 @@
     });
     return n;
   }
-
   function setStatus(id, text, isError){
     var s = document.getElementById(id);
     s.textContent = text;
     s.classList.toggle("error", !!isError);
   }
-
   function emailValido(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-
   function motivoErro(err){
     if(!err) return "erro desconhecido";
     return err.message || err.code || String(err);
   }
 
-  function docsDe(snap){
-    var lista = (snap && snap.docs) ? snap.docs : (Array.isArray(snap) ? snap : []);
-    return lista.map(function(d){
-      var dados = typeof d.data === "function" ? d.data() : d;
-      return Object.assign({ id: d.id }, dados);
-    });
-  }
-
-  var podeAnimar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var podeTilt = podeAnimar && !window.matchMedia("(pointer: coarse)").matches;
-
   /* ---------- Convite em envelope ---------- */
   var convite = document.getElementById("convite");
   var btnAbrir = document.getElementById("btn-abrir");
-
   function fecharConvite(){
     convite.classList.add("saiu");
     setTimeout(function(){ convite.hidden = true; }, 1000);
@@ -647,7 +500,6 @@
   }
   btnAbrir.addEventListener("click", abrirConvite);
   document.getElementById("btn-pular").addEventListener("click", fecharConvite);
-
   var jaVisto = false;
   try{ jaVisto = !!sessionStorage.getItem("convite-visto"); }catch(e){}
   if(jaVisto){ convite.hidden = true; } else { btnAbrir.focus(); }
@@ -664,8 +516,11 @@
     setInterval(atualizar, 60000);
   })();
 
-  /* ---------- Revelação ao rolar ---------- */
-  function revelar(){
+  /* ---------- Animações ---------- */
+  var podeAnimar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var podeTilt = podeAnimar && !window.matchMedia("(pointer: coarse)").matches;
+
+  (function revelar(){
     var nos = document.querySelectorAll(".reveal");
     if(!("IntersectionObserver" in window) || !podeAnimar){
       nos.forEach(function(n){ n.classList.add("visivel"); });
@@ -677,10 +532,8 @@
       });
     }, { threshold: 0.12 });
     nos.forEach(function(n){ io.observe(n); });
-  }
-  revelar();
+  })();
 
-  /* ---------- Inclinação 3D nos cards (com o cursor) ---------- */
   if(podeTilt){
     document.addEventListener("pointermove", function(e){
       var card = e.target.closest ? e.target.closest(".tilt") : null;
@@ -694,10 +547,6 @@
       var card = e.target.closest ? e.target.closest(".tilt") : null;
       if(card && !card.contains(e.relatedTarget)) card.style.transform = "";
     });
-  }
-
-  /* ---------- Parallax da pintura ---------- */
-  if(podeTilt){
     var pars = document.querySelectorAll("[data-par]");
     window.addEventListener("scroll", function(){
       pars.forEach(function(img){
@@ -708,191 +557,57 @@
     }, { passive:true });
   }
 
-  /* ---------- Lua de mel e presentes ---------- */
-  function comprarLink(id){
-    var url = (LINKS[id] || "").trim();
-    if(!url || url.indexOf("https://") !== 0) return null;
-    return el("a", { href:url, target:"_blank", rel:"noopener noreferrer", "class":"comprar" }, ["Ver onde comprar"]);
+  /* ---------- Presentes e lua de mel (só informações e link) ---------- */
+  function cartaoItem(item, classe){
+    var botao = item.link && item.link.indexOf("https://") === 0
+      ? el("a", { href:item.link, target:"_blank", rel:"noopener noreferrer", "class":"btn-link btn-comprar" }, ["Comprar agora"])
+      : null;
+    return el("article", { "class": classe + " tilt reveal visivel" }, [
+      item.img ? el("img", { src:item.img, alt:item.nome, "class":"gift-img", loading:"lazy" }) : null,
+      item.noites ? el("p", { "class":"nights" }, [item.noites]) : null,
+      el("h3", null, [item.nome]),
+      el("p", null, [item.texto]),
+      botao
+    ]);
   }
 
-  function claimBlock(id, taken, label){
-    if(taken){
-      var quem = STATE.presentes[id] && STATE.presentes[id].nome ? STATE.presentes[id].nome : "Alguém";
-      return el("p", { "class":"taken-by" }, ["Já escolhido por " + quem + "."]);
-    }
-    var box = el("div", { "class":"claim" });
-    var input = el("input", { type:"text", "aria-label":"Seu nome para " + label, placeholder:"Seu nome", maxlength:"80" });
-    var btn = el("button", { type:"button" }, [label]);
-    btn.addEventListener("click", function(){ reservar(id, input.value.trim(), btn); });
-    box.appendChild(input);
-    box.appendChild(btn);
-    return box;
+  function renderListas(){
+    var presentes = document.getElementById("grade-presentes");
+    presentes.textContent = "";
+    PRESENTES.forEach(function(p){ presentes.appendChild(cartaoItem(p, "gift")); });
+    var lua = document.getElementById("grade-lua");
+    lua.textContent = "";
+    LUA_DE_MEL.forEach(function(p){ lua.appendChild(cartaoItem(p, "pack")); });
   }
+  renderListas();
 
-  function renderLua(){
-    var grade = document.getElementById("grade-lua");
-    grade.textContent = "";
-    LUA_DE_MEL.forEach(function(p){
-      var taken = !!STATE.presentes[p.id];
-      grade.appendChild(el("article", { "class":"pack tilt reveal visivel" + (taken ? " taken" : "") }, [
-        el("p", { "class":"nights" }, [p.noites]),
-        el("h3", null, [p.nome]),
-        el("p", null, [p.texto]),
-        comprarLink(p.id),
-        claimBlock(p.id, taken, "Contribuir com este pacote")
-      ]));
-    });
-  }
-
-  function renderPresentes(){
-    var grade = document.getElementById("grade-presentes");
-    grade.textContent = "";
-    PRESENTES.forEach(function(p){
-      var taken = !!STATE.presentes[p.id];
-      grade.appendChild(el("article", { "class":"gift tilt reveal visivel" + (taken ? " taken" : "") }, [
-        p.img ? el("img", { src:p.img, alt:p.nome, "class":"gift-img", loading:"lazy" }) : null,
-        el("h3", null, [p.nome]),
-        el("p", null, [p.texto]),
-        comprarLink(p.id),
-        claimBlock(p.id, taken, "Eu vou presentear")
-      ]));
-    });
-    renderLua();
-  }
-
-  function reservar(id, nome, btn){
-    if(!nome){ setStatus("status-presentes", "Escreva seu nome antes de marcar o presente.", true); return; }
-    if(!DB){ setStatus("status-presentes", "Não foi possível salvar agora. Tente de novo em instantes.", true); return; }
-    btn.disabled = true;
-    Promise.resolve(DB.doc("presentes/" + id).set({ nome: nome, em: Date.now() }))
-      .then(function(){ setStatus("status-presentes", "Obrigado, " + nome + ". Presente marcado."); })
-      .catch(function(err){
-        btn.disabled = false;
-        console.error("presentes:", err);
-        setStatus("status-presentes", "Não foi possível marcar o presente. Motivo: " + motivoErro(err), true);
-      });
-  }
-
-  /* ---------- Lista de confirmações (só editores) ---------- */
-  function ordenada(){
-    return STATE.presenca.slice().sort(function(a,b){ return (b.em||0) - (a.em||0); });
-  }
-
-  function renderAdmin(){
-    if(!STATE.isOwner) return;
-    var corpo = document.getElementById("corpo-admin");
-    corpo.textContent = "";
-    var lista = ordenada();
-    var sim = lista.filter(function(r){ return r.vai === "sim"; });
-    var nao = lista.length - sim.length;
-    var pessoas = sim.reduce(function(s,r){ return s + (parseInt(r.pessoas,10)||1); }, 0);
-    document.getElementById("resumo-admin").textContent =
-      sim.length + " confirmaram presença (" + pessoas + " pessoas) · " + nao + " avisaram que não vão · " + lista.length + " respostas no total";
-    lista.forEach(function(r){
-      var quando = r.em ? new Date(r.em).toLocaleString("pt-BR", { dateStyle:"short", timeStyle:"short" }) : "";
-      corpo.appendChild(el("tr", null, [
-        el("td", null, [r.nome || ""]),
-        el("td", null, [r.email || ""]),
-        el("td", null, [r.vai === "sim" ? "Sim" : "Não"]),
-        el("td", null, [r.vai === "sim" ? String(r.pessoas || 1) : "—"]),
-        el("td", { "class":"recado" }, [r.mensagem || ""]),
-        el("td", null, [quando])
-      ]));
-    });
-    if(!lista.length){
-      corpo.appendChild(el("tr", null, [el("td", { colspan:"6" }, ["Ninguém respondeu ainda."])]));
-    }
-  }
-
-  function copiarLista(){
-    var linhas = [["Nome","E-mail","Vai","Pessoas","Recado","Enviado em"]];
-    ordenada().forEach(function(r){
-      linhas.push([
-        r.nome || "",
-        r.email || "",
-        r.vai === "sim" ? "Sim" : "Não",
-        r.vai === "sim" ? String(r.pessoas || 1) : "",
-        String(r.mensagem || "").replace(/\s+/g, " "),
-        r.em ? new Date(r.em).toLocaleString("pt-BR") : ""
-      ]);
-    });
-    var texto = linhas.map(function(l){ return l.join("\t"); }).join("\n");
-    var falha = "Não foi possível copiar aqui. Selecione a tabela e copie.";
-    if(!navigator.clipboard){ setStatus("status-admin", falha, true); return; }
-    navigator.clipboard.writeText(texto)
-      .then(function(){ setStatus("status-admin", "Lista copiada. Cole em uma planilha."); })
-      .catch(function(){ setStatus("status-admin", falha, true); });
-  }
-  document.getElementById("btn-copiar").addEventListener("click", copiarLista);
-
-  /* ---------- Envio da confirmação ---------- */
+  /* ---------- Envio da confirmação (Supabase) ---------- */
   document.getElementById("form-presenca").addEventListener("submit", function(e){
     e.preventDefault();
     var nome = document.getElementById("nome").value.trim();
     var email = document.getElementById("email").value.trim();
     if(!nome){ setStatus("status-presenca", "Conte o seu nome para confirmar.", true); return; }
     if(!emailValido(email)){ setStatus("status-presenca", "Informe um e-mail válido para receber a confirmação.", true); return; }
-    if(!DB){ setStatus("status-presenca", "Não foi possível salvar agora. Tente de novo em instantes.", true); return; }
-    if(!MY_ID){ setStatus("status-presenca", "Entre com sua conta do Claude para confirmar presença.", true); return; }
+    if(!sb){ setStatus("status-presenca", "Não foi possível conectar agora. Tente de novo em instantes.", true); return; }
     var vai = document.querySelector("input[name=vai]:checked").value;
     var dados = {
       nome: nome,
       email: email,
       vai: vai,
-      pessoas: vai === "sim" ? document.getElementById("pessoas").value : "0",
-      mensagem: document.getElementById("mensagem").value.trim(),
-      em: Date.now()
+      pessoas: vai === "sim" ? parseInt(document.getElementById("pessoas").value, 10) : 0,
+      recado: document.getElementById("mensagem").value.trim()
     };
     var btn = document.getElementById("btn-presenca");
     btn.disabled = true;
-    Promise.resolve(DB.doc("presenca/" + MY_ID).set(dados))
-      .then(function(){
-        setStatus("status-presenca", vai === "sim" ? "Presença confirmada. Até lá!" : "Obrigado por avisar. Sentiremos sua falta.");
-        document.getElementById("form-presenca").reset();
-      })
-      .catch(function(err){
-        console.error("presenca:", err);
-        setStatus("status-presenca", "Não foi possível enviar. Motivo: " + motivoErro(err), true);
-      })
-      .then(function(){ btn.disabled = false; });
+    sb.from("confirmacoes").insert(dados).then(function(res){
+      if(res.error) throw res.error;
+      setStatus("status-presenca", vai === "sim" ? "Presença confirmada. Até lá!" : "Obrigado por avisar. Sentiremos sua falta.");
+      document.getElementById("form-presenca").reset();
+    }).catch(function(err){
+      console.error("confirmacao:", err);
+      setStatus("status-presenca", "Não foi possível enviar. Motivo: " + motivoErro(err), true);
+    }).then(function(){ btn.disabled = false; });
   });
-
-  /* ---------- Conexão com o armazenamento compartilhado ---------- */
-  renderPresentes();
-
-  var c = window.claude;
-  if(c && typeof c.use === "function"){
-    c.use("db").then(function(db){
-      if(!db){ setStatus("status-presenca", "Esta página ainda não está aberta para salvar confirmações."); return; }
-      DB = db;
-      /* Cada pessoa grava só a própria resposta, com o id da sua conta */
-      c.use("user")
-        .then(function(u){ return u ? u.id() : null; })
-        .then(function(id){ MY_ID = id; })
-        .catch(function(){ MY_ID = null; });
-      /* A lista de presença só é lida por editores; convidados não a recebem */
-      c.use("user")
-        .then(function(u){ return u ? u.canEdit() : false; })
-        .then(function(ok){
-          STATE.isOwner = !!ok;
-          if(!ok) return;
-          document.getElementById("admin").hidden = false;
-          document.getElementById("link-admin").hidden = false;
-          db.collection("presenca").onSnapshot(function(snap){
-            STATE.presenca = docsDe(snap);
-            renderAdmin();
-          });
-        })
-        .catch(function(){ STATE.isOwner = false; });
-      db.collection("presentes").onSnapshot(function(snap){
-        STATE.presentes = {};
-        docsDe(snap).forEach(function(d){ STATE.presentes[d.id] = d; });
-        renderPresentes();
-      });
-    });
-  } else {
-    setStatus("status-presenca", "Esta visualização não consegue salvar confirmações.");
-  }
 })();
 </script>
 
