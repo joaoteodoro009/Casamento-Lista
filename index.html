@@ -274,6 +274,7 @@
     display:flex;flex-direction:column;gap:.75rem;
     box-shadow:0 0 0 1px var(--olive-200), 0 26px 40px -30px rgba(35,41,18,.6);
   }
+  .gift-img{width:100%;aspect-ratio:1/1;object-fit:cover;margin:-.4rem 0 .3rem;box-shadow:0 0 0 1px var(--olive-200)}
   .gift h3{font-family:var(--serif-display);font-weight:400;font-size:1.35rem;line-height:1.2;margin:0;color:var(--olive-950)}
   .gift p{margin:0;color:var(--olive-800);font-size:.97rem}
   .gift.taken{background:var(--cream);box-shadow:0 0 0 1px var(--olive-300) inset}
@@ -561,6 +562,7 @@
 (function(){
   /* ---------- Dados ---------- */
   var PRESENTES = [
+    { id:"p-cesto", nome:"Cesto de roupa suja de bambu", texto:"Com tampa e alças de corda, para guardar a roupa com discrição.", img:"img/cesto.jpg" },
     { id:"p-jantar", nome:"Aparelho de jantar em porcelana", texto:"Um conjunto para doze pessoas, com travessas de servir." },
     { id:"p-panela", nome:"Panelas de ferro fundido",        texto:"Para cozinhar em casa por muitos anos." },
     { id:"p-tacas",  nome:"Jogo de taças de cristal",        texto:"Seis taças para brindar a vida juntos." },
@@ -578,6 +580,7 @@
   /* Links de compra: cole o endereço completo (https://...) em cada item.
      Deixe vazio se o item não tiver link. */
   var LINKS = {
+    "p-cesto": "",
     "p-jantar": "",
     "p-panela": "",
     "p-tacas": "",
@@ -747,6 +750,7 @@
     PRESENTES.forEach(function(p){
       var taken = !!STATE.presentes[p.id];
       grade.appendChild(el("article", { "class":"gift tilt reveal visivel" + (taken ? " taken" : "") }, [
+        p.img ? el("img", { src:p.img, alt:p.nome, "class":"gift-img", loading:"lazy" }) : null,
         el("h3", null, [p.nome]),
         el("p", null, [p.texto]),
         comprarLink(p.id),
