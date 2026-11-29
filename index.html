@@ -448,6 +448,10 @@
   .historia-texto p:nth-child(2),.historia-texto p:nth-child(3){margin-left:0;margin-right:0}
   .historia-texto p{text-align:justify;text-align-last:center;hyphens:auto}
   .historia-texto .historia-assina{text-align:center}
+
+  /* Nossa História: só a imagem, inteira, na largura da tela */
+  .historia-foto{max-width:none;margin:0;padding:0;background:#efe3c8}
+  .historia-foto img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -483,24 +487,9 @@
   <a class="abertura-rolar" href="#boas-vindas" aria-label="Ver o convite">&#x2193;</a>
 </div>
 
-<div class="faixa faixa-papel">
-<section class="historia" id="boas-vindas" aria-labelledby="h-historia">
-  <h2 class="historia-titulo reveal" id="h-historia">Nossa História</h2>
-  <div class="historia-grade">
-    <div class="historia-quadros">
-      <div class="historia-faixa" aria-hidden="true"></div>
-      <figure class="ouro ouro-oval tilt reveal"><img src="img/frase.jpg" alt="Pintura de duas mãos quase se tocando"></figure>
-      <figure class="ouro ouro-ret tilt reveal"><img src="img/lago.jpg" alt="Pintura de um lago com dois cisnes ao entardecer"></figure>
-    </div>
-    <div class="historia-texto reveal">
-      <p>Estamos tão felizes em celebrar este dia especial com as pessoas que mais amamos. O seu carinho, o seu apoio e a sua amizade fizeram parte do nosso caminho, e é uma alegria ter você com a gente neste momento.</p>
-      <p>Cada passo até aqui foi dado juntos, com paciência, risadas e muito amor. Agora queremos dividir com você o começo deste novo capítulo, cercados de flores, de música e das pessoas que fazem parte da nossa história.</p>
-      <p>Obrigado por estar com a gente. Mal podemos esperar para criar novas memórias ao seu lado.</p>
-      <p class="historia-assina"><span>Com amor,</span>Marcos + Raquel</p>
-    </div>
-  </div>
+<section class="historia-foto" id="boas-vindas" aria-label="Nossa história">
+  <img src="img/historia.jpg" alt="Pintura de duas mãos se encontrando entre rosas brancas, com a frase: O amor é uma das mais belas criações de Deus; e encontrar em alguém a companhia para vivê-lo é uma de suas maiores bênçãos. Abaixo, uma mensagem de agradecimento aos convidados, assinada Com amor, Marcos e Raquel.">
 </section>
-</div>
 
 <div class="faixa faixa-oliva">
 <section class="programa" id="programacao" aria-labelledby="h-programa" style="margin:0 auto">
