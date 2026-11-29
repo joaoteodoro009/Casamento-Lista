@@ -221,10 +221,58 @@
     .painel{padding:1.5rem 1.2rem}
     .hero{padding-top:2.5rem}
   }
+
+  /* ---------- Animações 3D extras ---------- */
+  .convite{perspective:1600px;overflow:hidden}
+  .convite-palco{position:absolute;inset:-3%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .convite-palco .convite-capa{animation:respira 18s ease-in-out infinite alternate}
+  .convite.virando .convite-palco{transform-origin:0 50%;transform:rotateY(-105deg);transition:transform 1.3s cubic-bezier(.6,.05,.3,1)}
+  .convite.virando .convite-acao{opacity:0;transition:opacity .4s ease}
+  .petalas{position:absolute;inset:0;pointer-events:none;z-index:1;perspective:700px}
+  .petalas i{
+    position:absolute;top:-6%;left:var(--x);width:var(--w,18px);height:calc(var(--w,18px) * .8);
+    background:radial-gradient(ellipse at 30% 30%,#fffdf6 0%,#efe6cc 60%,#d8cba3 100%);
+    border-radius:70% 0 70% 0;opacity:.85;box-shadow:0 2px 4px rgba(35,41,18,.25);
+    animation:petala var(--t) linear var(--d) infinite;
+  }
+  @keyframes petala{
+    0%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0)}
+    50%{transform:translate3d(40px,55vh,80px) rotateX(200deg) rotateY(120deg) rotateZ(90deg)}
+    100%{transform:translate3d(-30px,112vh,-40px) rotateX(400deg) rotateY(260deg) rotateZ(180deg)}
+  }
+  @keyframes respira{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+  @keyframes entra-btn{0%{opacity:0;transform:translateY(24px) rotateX(70deg)}100%{opacity:1;transform:none}}
+  .convite-acao .btn-abrir{animation:entra-btn 1.2s cubic-bezier(.2,.7,.2,1) .6s both}
+
+  .monograma span{display:inline-block;animation:gira-mono 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .monograma span:last-child{animation-delay:.25s}
+  @keyframes gira-mono{0%{opacity:0;transform:perspective(600px) rotateY(-110deg) translateZ(60px)}100%{opacity:1;transform:none}}
+
+  .js .card3d{opacity:0;transform:perspective(1100px) rotateY(var(--ry,-70deg)) translateZ(-120px);transform-origin:50% 50%;
+    transition:opacity .9s ease var(--atraso,0s), transform 1.3s cubic-bezier(.2,.7,.2,1) var(--atraso,0s)}
+  .js .card3d.visivel{opacity:1;transform:none}
+  .js .card3d.visivel.tilt{transition:transform .35s ease, box-shadow .35s ease}
+
+  .js .secao-titulo .script{display:inline-block;opacity:0;transform:perspective(800px) rotateX(-90deg);transform-origin:50% 0;
+    transition:opacity 1s ease .2s, transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+  .js .secao-titulo.visivel .script{opacity:1;transform:none}
+
+  .programa li{transform-style:preserve-3d}
+  .js .programa .painel li{opacity:0;transform:perspective(700px) rotateX(-80deg);transform-origin:50% 0;
+    transition:opacity .7s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js .programa .painel.visivel li{opacity:1;transform:none}
+  .js .programa .painel li:nth-child(1){transition-delay:0.12s}
+  .js .programa .painel li:nth-child(2){transition-delay:0.24s}
+  .js .programa .painel li:nth-child(3){transition-delay:0.36s}
+  .js .programa .painel li:nth-child(4){transition-delay:0.48s}
+  .js .programa .painel li:nth-child(5){transition-delay:0.60s}
+  .js .programa .painel li:nth-child(6){transition-delay:0.72s}
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .folhas,.moldura-arco::after{display:none}
-    .js .reveal{opacity:1;transform:none}
+    .js .reveal,.js .card3d,.js .secao-titulo .script,.js .programa .painel li{opacity:1;transform:none}
+    .petalas{display:none}
     *{transition:none !important;animation:none !important}
   }
 </style>
@@ -232,7 +280,10 @@
 <body>
 
 <div class="convite" id="convite" role="dialog" aria-modal="true" aria-label="Boas-vindas ao convite de Marcos e Raquel">
-  <img class="convite-capa" src="img/capa.jpg" alt="Pintura vintage de rosas brancas com o monograma M R em uma moldura oval dourada">
+  <div class="convite-palco" id="convite-palco">
+    <img class="convite-capa" src="img/capa.jpg" alt="Pintura vintage de rosas brancas com o monograma M R em uma moldura oval dourada">
+  </div>
+  <div class="petalas" aria-hidden="true"><i style="--x:8%;--t:11s;--d:0s;--w:16px"></i><i style="--x:22%;--t:14s;--d:3s;--w:20px"></i><i style="--x:37%;--t:12s;--d:6s;--w:14px"></i><i style="--x:51%;--t:16s;--d:1s;--w:22px"></i><i style="--x:64%;--t:13s;--d:4s;--w:17px"></i><i style="--x:78%;--t:15s;--d:2s;--w:19px"></i><i style="--x:90%;--t:12s;--d:7s;--w:15px"></i><i style="--x:30%;--t:17s;--d:9s;--w:21px"></i><i style="--x:70%;--t:18s;--d:10s;--w:14px"></i></div>
   <div class="convite-acao">
     <button type="button" class="btn-abrir" id="btn-abrir">Entrar</button>
   </div>
@@ -446,7 +497,29 @@
     setTimeout(function(){ convite.hidden = true; }, 1000);
     try{ sessionStorage.setItem("convite-visto", "1"); }catch(e){}
   }
-  btnAbrir.addEventListener("click", fecharConvite);
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  btnAbrir.addEventListener("click", function(){
+    if(semMovimento){ fecharConvite(); return; }
+    convite.classList.add("virando");
+    setTimeout(fecharConvite, 900);
+  });
+
+  /* Capa acompanha o mouse (ou a inclinação do celular) em 3D */
+  var palco = document.getElementById("convite-palco");
+  if(!semMovimento){
+    convite.addEventListener("pointermove", function(e){
+      if(convite.classList.contains("virando")) return;
+      var x = e.clientX / window.innerWidth - 0.5;
+      var y = e.clientY / window.innerHeight - 0.5;
+      palco.style.transform = "rotateY(" + (x * 8).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+    });
+    window.addEventListener("deviceorientation", function(e){
+      if(convite.hidden || convite.classList.contains("virando") || e.gamma == null) return;
+      var gx = Math.max(-20, Math.min(20, e.gamma)) / 20;
+      var gy = Math.max(-20, Math.min(20, (e.beta || 45) - 45)) / 20;
+      palco.style.transform = "rotateY(" + (gx * 7).toFixed(2) + "deg) rotateX(" + (-gy * 5).toFixed(2) + "deg)";
+    });
+  }
   var jaVisto = false;
   try{ jaVisto = !!sessionStorage.getItem("convite-visto"); }catch(e){}
   if(jaVisto){ convite.hidden = true; } else { btnAbrir.focus(); }
@@ -482,15 +555,19 @@
   })();
 
   if(podeTilt){
-    document.querySelectorAll(".tilt").forEach(function(card){
+    window.ligarTilt = function(card){
+      if(card.dataset.tilt) return;
+      card.dataset.tilt = "1";
       card.addEventListener("pointermove", function(e){
+        if(card.classList.contains("card3d") && !card.classList.contains("visivel")) return;
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5;
         var y = (e.clientY - r.top) / r.height - 0.5;
         card.style.transform = "perspective(900px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
-    });
+    };
+    document.querySelectorAll(".tilt").forEach(window.ligarTilt);
 
     /* Parallax com um único agendamento por quadro, em vez de um cálculo a cada evento de rolagem */
     var pars = Array.prototype.slice.call(document.querySelectorAll("[data-par]"));
@@ -515,7 +592,7 @@
     var botao = item.link && item.link.indexOf("https://") === 0
       ? el("a", { href:item.link, target:"_blank", rel:"noopener noreferrer", "class":"btn-link btn-comprar" }, ["Comprar agora"])
       : null;
-    return el("article", { "class": classe + " tilt reveal visivel" }, [
+    return el("article", { "class": classe + " tilt card3d" }, [
       item.img ? el("img", { src:item.img, alt:item.nome, "class":"gift-img", loading:"lazy" }) : null,
       item.noites ? el("p", { "class":"nights" }, [item.noites]) : null,
       el("h3", null, [item.nome]),
@@ -533,6 +610,30 @@
     LUA_DE_MEL.forEach(function(p){ lua.appendChild(cartaoItem(p, "pack")); });
   }
   renderListas();
+
+  /* Cartões giram em 3D ao entrar na tela, um após o outro */
+  (function(){
+    var cards = document.querySelectorAll(".card3d");
+    cards.forEach(function(c, i){
+      if(window.ligarTilt) window.ligarTilt(c);
+      c.style.setProperty("--atraso", ((i % 3) * 0.15) + "s");
+      c.style.setProperty("--ry", (i % 2 ? 70 : -70) + "deg");
+    });
+    if(!("IntersectionObserver" in window) || !podeAnimar){
+      cards.forEach(function(c){ c.classList.add("visivel"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){
+          var c = e.target;
+          c.classList.add("visivel");
+          io.unobserve(c);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function(c){ io.observe(c); });
+  })();
 
   /* ---------- Formulário: número de pessoas só quando a pessoa vai ---------- */
   var selectPessoas = document.getElementById("pessoas");
