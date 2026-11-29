@@ -64,7 +64,7 @@
 
   <section id="entrar" class="painel" hidden>
     <h2>Entrar</h2>
-    <p>Informe o e-mail de administrador. Enviaremos um link e um código de acesso.</p>
+    <p>Informe o e-mail de administrador. Enviaremos um link de acesso para o seu e-mail.</p>
     <form id="form-email" novalidate>
       <div class="campo">
         <label for="email">E-mail</label>
@@ -128,7 +128,7 @@
     ["entrar","lista"].forEach(function(id){ $(id).hidden = id !== secao; });
   }
 
-  /* ---------- Entrar por e-mail (link ou código) ---------- */
+  /* ---------- Entrar por e-mail (link) ---------- */
   var emailAtual = "";
   var urlRetorno = location.origin + location.pathname;
 
@@ -142,8 +142,7 @@
     sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: urlRetorno, shouldCreateUser: true } })
       .then(function(res){
         if(res.error) throw res.error;
-        status("status-entrar", "Enviamos um link e um código para " + email + ". Abra o e-mail e clique no link, ou digite o código abaixo.");
-        $("form-codigo").hidden = false;
+        status("status-entrar", "Enviamos um link para " + email + ". Abra o e-mail e clique no link para entrar.");
       })
       .catch(function(err){ status("status-entrar", "Não foi possível enviar. Motivo: " + motivo(err), true); })
       .then(function(){ btn.disabled = false; });
