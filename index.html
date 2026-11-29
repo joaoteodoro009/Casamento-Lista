@@ -452,6 +452,13 @@
   /* Nossa História: só a imagem, inteira, na largura da tela */
   .historia-foto{max-width:none;margin:0;padding:0;background:#efe3c8}
   .historia-foto img{display:block;width:100%;height:auto}
+
+  /* Operação lua de mel: Pix */
+  .pix{text-align:center;margin:0 auto}
+  .pix-rotulo{margin:0;font-family:var(--serif-display);letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;color:var(--olive-500)}
+  .pix-chave{margin:.3rem 0 1.2rem;font-family:var(--serif-display);font-size:clamp(1.8rem,5vw,2.4rem);letter-spacing:.06em;color:var(--olive-950)}
+  .pix-copiar{border-radius:999px;padding:.75rem 1.8rem}
+  .pix-status{min-height:1.4rem;margin:.8rem 0 0;color:var(--olive-700)}
 </style>
 </head>
 <body>
@@ -573,11 +580,16 @@
 <div class="faixa faixa-papel">
 <section id="lua-de-mel" aria-labelledby="h-lua">
   <h2 class="secao-titulo reveal" id="h-lua">
-    <span class="caps">Lua de</span>
-    <span class="script">mel</span>
+    <span class="caps">Operação</span>
+    <span class="script">lua de mel</span>
   </h2>
-  <p class="lede reveal">Três ideias de viagem para a nossa lua de mel. Veja cada pacote e as informações de cada um.</p>
-  <div class="grade" id="grade-lua"></div>
+  <p class="lede reveal">Se desejar presentear-nos com um gesto de carinho, qualquer contribuição, no valor que seu coração desejar, será recebida com imensa alegria e gratidão.</p>
+  <div class="pix reveal">
+    <p class="pix-rotulo">Pix</p>
+    <p class="pix-chave" id="pix-chave">31995441200</p>
+    <button type="button" class="pix-copiar" id="pix-copiar">Copiar chave Pix</button>
+    <p class="pix-status" id="pix-status" role="status" aria-live="polite"></p>
+  </div>
 </section>
 </div>
 
@@ -799,11 +811,21 @@
     var presentes = document.getElementById("grade-presentes");
     presentes.textContent = "";
     PRESENTES.forEach(function(p){ presentes.appendChild(cartaoItem(p, "gift")); });
-    var lua = document.getElementById("grade-lua");
-    lua.textContent = "";
-    LUA_DE_MEL.forEach(function(p){ lua.appendChild(cartaoItem(p, "pack")); });
   }
   renderListas();
+
+  /* ---------- Copiar chave Pix ---------- */
+  (function(){
+    var btn = document.getElementById("pix-copiar");
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      var chave = document.getElementById("pix-chave").textContent.trim();
+      var st = document.getElementById("pix-status");
+      (navigator.clipboard ? navigator.clipboard.writeText(chave) : Promise.reject())
+        .then(function(){ st.textContent = "Chave Pix copiada."; })
+        .catch(function(){ st.textContent = "Copie a chave: " + chave; });
+    });
+  })();
 
   /* Cartões giram em 3D ao entrar na tela, um após o outro */
   (function(){
