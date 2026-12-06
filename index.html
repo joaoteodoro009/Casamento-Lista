@@ -460,6 +460,15 @@
   .pix-copiar{border-radius:999px;padding:.75rem 1.8rem}
   .pix-status{min-height:1.4rem;margin:.8rem 0 0;color:var(--olive-700)}
 
+  /* Cotas de presente */
+  .cotas{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0 0 1.4rem}
+  .cota{border:1px solid var(--olive-500);background:transparent;color:var(--olive-950);
+        border-radius:999px;padding:.7rem 1.5rem;font-size:1.05rem;cursor:pointer;
+        min-height:48px;transition:background .2s,color .2s}
+  .cota:hover{background:var(--olive-500);color:#fff}
+  .cota[aria-pressed="true"]{background:var(--olive-950);color:#fff;border-color:var(--olive-950)}
+  .cota-livre{margin:0 0 1.2rem;color:var(--olive-700);font-size:.95rem}
+
   /* foto do local em pé */
   .local-grid .moldura{aspect-ratio:3/4;max-width:440px;justify-self:center;width:100%}
   .local-grid .moldura img{object-position:50% 60%}
@@ -647,9 +656,11 @@
     <span class="caps">Operação</span>
     <span class="script">lua de mel</span>
   </h2>
-  <p class="lede reveal">Se desejar presentear-nos com um gesto de carinho, qualquer contribuição, no valor que seu coração desejar, será recebida com imensa alegria e gratidão.</p>
+  <p class="lede reveal">Se desejar presentear-nos com um gesto de carinho, escolha uma cota abaixo. O código já vem com o valor preenchido: é só copiar e colar no aplicativo do seu banco.</p>
   <div class="pix reveal">
-    <p class="pix-rotulo">Pix</p>
+    <div class="cotas" id="cotas" role="group" aria-label="Escolha o valor da cota"></div>
+    <p class="cota-livre">Prefere outro valor? Copie a chave e escolha o quanto quiser.</p>
+    <p class="pix-rotulo">Chave Pix</p>
     <p class="pix-chave" id="pix-chave">31995441200</p>
     <button type="button" class="pix-copiar" id="pix-copiar">Copiar chave Pix</button>
     <p class="pix-status" id="pix-status" role="status" aria-live="polite"></p>
@@ -1083,17 +1094,89 @@
       .then(function(){ btn.disabled = false; });
   });
 
-  /* ---------- Copiar chave Pix ---------- */
+  /* ---------- Pix: chave e cotas ---------- */
   (function(){
+    var CHAVE_PIX = "+5531995441200";   /* telefone no formato exigido pelo Pix */
+    var NOME      = "RAQUEL";
+    var CIDADE    = "PEDRO LEOPOLDO";
+    var COTAS     = [100, 150, 200, 250, 300];
+
+    function crc16(txt){
+      var crc = 0xFFFF;
+      for(var i=0;i<txt.length;i++){
+        crc ^= txt.charCodeAt(i) << 8;
+        for(var j=0;j<8;j++){
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+        }
+      }
+      return ("000" + crc.toString(16).toUpperCase()).slice(-4);
+    }
+    function campo(id, valor){
+      return id + ("0" + valor.length).slice(-2) + valor;
+    }
+    function codigoPix(valor){
+      var conta = campo("00", "br.gov.bcb.pix") + campo("01", CHAVE_PIX);
+      var p = campo("00", "01")
+            + campo("26", conta)
+            + campo("52", "0000")
+            + campo("53", "986")
+            + campo("54", valor.toFixed(2))
+            + campo("58", "BR")
+            + campo("59", NOME.slice(0, 25))
+            + campo("60", CIDADE.slice(0, 15))
+            + campo("62", campo("05", "***"));
+      return p + "6304" + crc16(p + "6304");
+    }
+
+    var st = document.getElementById("pix-status");
+    function avisar(txt){ if(st) st.textContent = txt; }
+
+    function copiar(texto){
+      return (navigator.clipboard && window.isSecureContext)
+        ? navigator.clipboard.writeText(texto)
+        : new Promise(function(ok, falhou){
+            var ta = document.createElement("textarea");
+            ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var deu = false;
+            try { deu = document.execCommand("copy"); } catch(e){}
+            document.body.removeChild(ta);
+            deu ? ok() : falhou();
+          });
+    }
+
+    /* Botões de cota */
+    var caixa = document.getElementById("cotas");
+    if(caixa){
+      COTAS.forEach(function(valor){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cota";
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = "R$ " + valor;
+        b.addEventListener("click", function(){
+          caixa.querySelectorAll(".cota").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+          copiar(codigoPix(valor)).then(function(){
+            b.setAttribute("aria-pressed","true");
+            avisar("Código de R$ " + valor + " copiado. Cole em Pix Copia e Cola no seu banco.");
+          }).catch(function(){
+            avisar("Não foi possível copiar. Use a chave Pix e informe R$ " + valor + ".");
+          });
+        });
+        caixa.appendChild(b);
+      });
+    }
+
+    /* Copiar só a chave */
     var btn = document.getElementById("pix-copiar");
-    if(!btn) return;
-    btn.addEventListener("click", function(){
-      var chave = document.getElementById("pix-chave").textContent.trim();
-      var st = document.getElementById("pix-status");
-      (navigator.clipboard ? navigator.clipboard.writeText(chave) : Promise.reject())
-        .then(function(){ st.textContent = "Chave Pix copiada."; })
-        .catch(function(){ st.textContent = "Copie a chave: " + chave; });
-    });
+    if(btn){
+      btn.addEventListener("click", function(){
+        var chave = document.getElementById("pix-chave").textContent.trim();
+        copiar(chave)
+          .then(function(){ avisar("Chave Pix copiada."); })
+          .catch(function(){ avisar("Copie a chave: " + chave); });
+      });
+    }
   })();
 
   /* Cartões giram em 3D ao entrar na tela, um após o outro */
