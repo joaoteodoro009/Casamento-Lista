@@ -489,6 +489,7 @@
   .presente{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dotted var(--olive-300)}
   .presente:last-child{border-bottom:0}
   .presente-nome{font-size:1rem;line-height:1.35}
+  .presente-link{flex:none;font-size:.82rem;padding:.5rem .95rem;text-decoration:none}
   .presente-btn{flex:none;font-size:.82rem;padding:.5rem .95rem;border-radius:999px;letter-spacing:.02em}
   .presente-reservado{flex:none;font-family:var(--serif-display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-500)}
   .presente.is-reservado .presente-nome{color:var(--olive-500);text-decoration:line-through;text-decoration-color:rgba(122,138,72,.5)}
@@ -845,7 +846,8 @@
         },
         {
           "id": "cesto-de-roupa-suja",
-          "nome": "Cesto de roupa suja"
+          "nome": "Cesto de roupa suja",
+          "link": "https://mpago.la/2v585tA"
         }
       ]
     }
@@ -1002,9 +1004,12 @@
     var botao = r
       ? el("span", { "class":"presente-reservado" }, ["Reservado"])
       : el("button", { type:"button", "class":"presente-btn", "data-id":item.id }, ["Quero presentear"]);
-    return el("li", { "class":"presente" + (r ? " is-reservado" : "") }, [
-      el("span", { "class":"presente-nome" }, [item.nome]), botao
-    ]);
+    var filhos = [el("span", { "class":"presente-nome" }, [item.nome])];
+    if(item.link){
+      filhos.push(el("a", { href:item.link, target:"_blank", rel:"noopener noreferrer", "class":"btn-link presente-link" }, ["Comprar"]));
+    }
+    filhos.push(botao);
+    return el("li", { "class":"presente" + (r ? " is-reservado" : "") }, filhos);
   }
 
   function renderListas(){
